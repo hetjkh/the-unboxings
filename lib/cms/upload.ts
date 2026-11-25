@@ -1,6 +1,5 @@
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
-import sharp from "sharp";
 import { slugify } from "./rich-text";
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
@@ -26,6 +25,7 @@ async function optimizeImageUpload(
   const baseName = originalName.replace(/\.[^.]+$/, "") || "image";
 
   try {
+    const { default: sharp } = await import("sharp");
     const optimized = await sharp(buffer, { failOn: "none", animated: false })
       .rotate()
       .resize({

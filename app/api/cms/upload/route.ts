@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/cms/auth";
-import { jsonError } from "@/lib/cms/api";
 import { saveUploadedFile } from "@/lib/cms/upload";
 
 export const runtime = "nodejs";
+
+function jsonError(message: string, status = 400) {
+  return NextResponse.json({ error: message }, { status });
+}
 
 export async function POST(request: Request) {
   try {

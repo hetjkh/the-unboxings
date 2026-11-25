@@ -20,6 +20,9 @@ export async function uploadImage(file: File): Promise<string> {
   if (response.status === 413) {
     throw new Error("Image is too large. Choose an image smaller than 4 MB.");
   }
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error(`Upload endpoint returned an unexpected response (${response.status}). Check Vercel runtime logs for /api/cms/upload.`);
+  }
   const data = (await response.json().catch(() => ({}))) as { path?: string; error?: string };
   if (!response.ok) {
     throw new Error(data.error ?? "Upload failed");
