@@ -1,4 +1,3 @@
-import { put } from "@vercel/blob";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import sharp from "sharp";
@@ -59,61 +58,55 @@ async function saveToLocalDisk(fileName: string, buffer: Buffer): Promise<string
   return `/uploads/${fileName}`;
 }
 
-function getBlobToken(): string | undefined {
-  const raw = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-  if (!raw) return undefined;
-  return raw.replace(/^["']|["']$/g, "");
-}
-
-async function saveToVercelBlob(
-  fileName: string,
+async function saveToVps(
   buffer: Buffer,
   contentType: string,
 ): Promise<string> {
-  const token = getBlobToken();
-  const options = {
-    access: "public" as const,
-    contentType,
-    addRandomSuffix: false,
-    cacheControlMaxAge: 60 * 60 * 24 * 31,
-    ...(token ? { token } : {}),
-  };
-
-  try {
-    const blob = await put(`uploads/${fileName}`, buffer, options);
-    return blob.url;
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Vercel Blob upload failed";
-    throw new Error(message);
+  const serviceUrl = process.env.UPLOAD_SERVICE_URL?.trim().replace(/\/+$/, "");
+  const secret = process.env.UPLOAD_SERVICE_SECRET?.trim();
+  if (!serviceUrl || !secret) {
+    throw new Error("Set UPLOAD_SERVICE_URL and UPLOAD_SERVICE_SECRET to enable VPS image uploads.");
   }
+  if (secret.length < 32) {
+    throw new Error("UPLOAD_SERVICE_SECRET must have at least 32 characters and match the VPS secret.");
+  }
+  const endpoint = new URL(`${serviceUrl}/upload`);
+  if (endpoint.protocol !== "https:" && !(process.env.NODE_ENV !== "production" && endpoint.hostname === "127.0.0.1")) {
+    throw new Error("UPLOAD_SERVICE_URL must use HTTPS.");
+  }
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${secret}`, "Content-Type": contentType },
+    body: new Uint8Array(buffer),
+    signal: AbortSignal.timeout(25_000),
+    redirect: "error",
+    cache: "no-store",
+  });
+  const data = await response.json().catch(() => ({})) as { path?: string; error?: string };
+  if (!response.ok) {
+    throw new Error(data.error || `VPS upload failed (${response.status}).`);
+  }
+  if (!data.path || new URL(data.path).protocol !== "https:") {
+    throw new Error("VPS upload service did not return an HTTPS image URL.");
+  }
+  return data.path;
 }
 
 export async function saveUploadedFile(file: File): Promise<string> {
   const bytes = await file.arrayBuffer();
   const raw = Buffer.from(bytes);
-  const { buffer, contentType, fileName } = file.type.startsWith("image/")
+  if (process.env.UPLOAD_SERVICE_URL || process.env.UPLOAD_SERVICE_SECRET || process.env.VERCEL) {
+    return saveToVps(raw, file.type || "application/octet-stream");
+  }
+  const { buffer, fileName } = file.type.startsWith("image/")
     ? await optimizeImageUpload(file, raw)
     : {
         buffer: raw,
-        contentType: file.type || "application/octet-stream",
         fileName: buildFileName(
           file.name.replace(/\.[^.]+$/, "") || "file",
           path.extname(file.name) || "",
         ),
       };
-
-  if (process.env.VERCEL) {
-    if (!getBlobToken() && !process.env.BLOB_STORE_ID) {
-      throw new Error(
-        "BLOB_READ_WRITE_TOKEN is missing. Connect your Blob store to this Vercel project, then redeploy.",
-      );
-    }
-    return saveToVercelBlob(fileName, buffer, contentType);
-  }
-
-  if (getBlobToken()) {
-    return saveToVercelBlob(fileName, buffer, contentType);
-  }
 
   return saveToLocalDisk(fileName, buffer);
 }

@@ -6,6 +6,9 @@ import { useState } from "react";
 import RichTextField from "./RichTextField";
 
 export async function uploadImage(file: File): Promise<string> {
+  if (file.size > 4 * 1024 * 1024) {
+    throw new Error("Choose an image smaller than 4 MB.");
+  }
   const formData = new FormData();
   formData.append("file", file);
 
@@ -14,11 +17,15 @@ export async function uploadImage(file: File): Promise<string> {
     body: formData,
   });
 
-  const data = (await response.json()) as { path?: string; error?: string };
+  if (response.status === 413) {
+    throw new Error("Image is too large. Choose an image smaller than 4 MB.");
+  }
+  const data = (await response.json().catch(() => ({}))) as { path?: string; error?: string };
   if (!response.ok) {
     throw new Error(data.error ?? "Upload failed");
   }
-  return data.path ?? "";
+  if (!data.path) throw new Error("Upload service did not return an image URL.");
+  return data.path;
 }
 
 export function ImageField({

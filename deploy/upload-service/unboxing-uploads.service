@@ -1,0 +1,22 @@
+[Unit]
+Description=The Unboxing image upload service
+After=network.target
+
+[Service]
+Type=simple
+User=unboxing-uploads
+Group=unboxing-uploads
+WorkingDirectory=/opt/unboxing-upload-service
+EnvironmentFile=/etc/unboxing-uploads.env
+ExecStart=/usr/bin/node /opt/unboxing-upload-service/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/unboxing-uploads
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

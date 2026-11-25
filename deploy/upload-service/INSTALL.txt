@@ -1,0 +1,82 @@
+VPS image uploads for The Unboxing
+
+The website stays on Vercel. Image files are stored on VPS 173.212.233.11.
+Example media hostname: media.theunboxing.ae
+These commands assume Ubuntu, Nginx, systemd and Node.js 22+ at /usr/bin/node.
+
+1. DNS
+Create an A record: media -> 173.212.233.11
+Keep the existing www and root website records pointing to Vercel.
+Allow incoming ports 80 and 443 on the VPS.
+
+2. Copy this directory's files to /opt/unboxing-upload-service on the VPS.
+Then run:
+
+cd /opt/unboxing-upload-service
+npm install --omit=dev
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin unboxing-uploads
+sudo install -d -o unboxing-uploads -g unboxing-uploads -m 755 /var/lib/unboxing-uploads
+openssl rand -hex 32
+
+3. Save the generated secret in /etc/unboxing-uploads.env:
+
+UPLOAD_SERVICE_SECRET=replace-with-the-generated-secret
+UPLOAD_PUBLIC_URL=https://media.theunboxing.ae
+UPLOAD_DIR=/var/lib/unboxing-uploads
+PORT=3100
+
+Then run:
+
+sudo chmod 600 /etc/unboxing-uploads.env
+sudo cp /opt/unboxing-upload-service/unboxing-uploads.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now unboxing-uploads
+
+4. Enable the provided Nginx configuration as a separate site:
+
+sudo cp /opt/unboxing-upload-service/nginx.conf /etc/nginx/sites-available/unboxing-uploads
+sudo ln -s /etc/nginx/sites-available/unboxing-uploads /etc/nginx/sites-enabled/unboxing-uploads
+sudo nginx -t
+sudo systemctl reload nginx
+sudo apt-get install certbot python3-certbot-nginx
+sudo certbot --nginx -d media.theunboxing.ae --redirect
+curl https://media.theunboxing.ae/health
+
+The health check should return {"ok":true}.
+The service binds to localhost. Nginx provides HTTPS and serves /uploads/ from disk.
+Check that /etc/nginx/mime.types is included in your main nginx.conf (Ubuntu default).
+
+If HTTPS reports that the certificate does not match media.theunboxing.ae,
+confirm this site's server_name is media.theunboxing.ae, then run:
+sudo nginx -t
+sudo certbot --nginx -d media.theunboxing.ae --redirect
+sudo systemctl reload nginx
+curl --fail https://media.theunboxing.ae/health
+Do not disable certificate verification; Vercel must connect over valid HTTPS.
+
+5. Vercel -> Project -> Settings -> Environment Variables -> Production:
+
+UPLOAD_SERVICE_URL=https://media.theunboxing.ae
+UPLOAD_SERVICE_SECRET=the-same-generated-secret
+
+Redeploy the website after setting these values. Do not prefix the secret with NEXT_PUBLIC_.
+No Blob token is needed. Uploads across all admin image fields use this service.
+To test from local development, set the same two variables in your .env and restart.
+Without those variables local development continues saving images to public/uploads.
+
+6. Upload and save an image in the admin panel.
+The new image URL should start with https://media.theunboxing.ae/uploads/.
+For errors: sudo journalctl -u unboxing-uploads -n 50 --no-pager
+
+Keep input images below 4 MB because uploads pass through Vercel's 4.5 MB
+request limit, including multipart overhead:
+https://vercel.com/docs/functions/limitations
+The service validates and converts images to WebP, limits resolution to 40
+megapixels, and rejects requests above 10 MB. SVG uploads are not accepted.
+Back up /var/lib/unboxing-uploads; this is the persistent image store.
+Existing Blob URLs and local /uploads/ files are not automatically migrated.
+Category loading still requires a working production MONGODB_URI; this image
+service does not resolve MongoDB connection errors.
+
+Local service verification from the repository root:
+node --test deploy/upload-service/server.test.mjs

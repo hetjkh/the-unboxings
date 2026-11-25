@@ -15,6 +15,10 @@ export async function POST(request: Request) {
       return jsonError("No file uploaded");
     }
 
+    if (file.size > 4 * 1024 * 1024) {
+      return jsonError("Choose an image smaller than 4 MB.", 413);
+    }
+
     if (!file.type.startsWith("image/")) {
       return jsonError("Only image files are allowed");
     }
