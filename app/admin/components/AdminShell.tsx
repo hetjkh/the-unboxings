@@ -7,6 +7,8 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/products", label: "Products" },
+  { href: "/admin/br-materials/categories", label: "By Mat. Categories" },
+  { href: "/admin/br-materials/products", label: "By Mat. Products" },
   { href: "/admin/solutions", label: "Solutions" },
   { href: "/admin/behind-the-design", label: "Behind the Design" },
   { href: "/admin/resources", label: "Resources" },
@@ -47,7 +49,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 pb-4">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || (link.href !== "/admin" && pathname.startsWith(`${link.href}/`));
             return (
               <Link
                 key={link.href}

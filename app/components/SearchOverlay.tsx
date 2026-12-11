@@ -55,6 +55,7 @@ const QUICK_LINKS = [
   { label: "Solutions", href: "/solutions" },
   { label: "By industry", href: "/industries" },
   { label: "Brand stories", href: "/inspiration-gallery" },
+  { label: "By Materials", href: "/br-materials" },
   { label: "Materials", href: "/materials" },
   { label: "FAQ", href: "/faq" },
   { label: "Start a project", href: "/contact-us#start-project" },

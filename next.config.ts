@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 const IMAGE_CACHE_TTL = 60 * 60 * 24 * 31;
 
 const nextConfig: NextConfig = {
+  // Parent folder has a stray package-lock.json; pin Turbopack to this app.
+  turbopack: {
+    root: __dirname,
+  },
   serverExternalPackages: ["sharp"],
   images: {
     // Bypass Vercel Image Optimization — Hobby/pro quota 402s break /_next/image.

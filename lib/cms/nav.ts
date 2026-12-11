@@ -1,9 +1,10 @@
-import type { Category, Product, Solution } from "@/lib/cms/types";
+import type { BrCategory, Category, Product, Solution } from "@/lib/cms/types";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
 
 export type NavCatalog = {
   categories: Category[];
   solutions: Solution[];
+  brCategories?: BrCategory[];
 };
 
 export function buildNavCatalog(catalog: NavCatalog) {
@@ -35,7 +36,29 @@ export function buildNavCatalog(catalog: NavCatalog) {
       href: solution.href,
     }));
 
-  return { productsLinks, solutionsLinks, productFeatures, solutionFeatures };
+  const brCategories = catalog.brCategories ?? [];
+  const byMaterialsLinks = brCategories.map((category) => ({
+    label: plainTextFromRich(category.name),
+    href: `/br-materials/${category.slug}`,
+  }));
+
+  const byMaterialFeatures = brCategories
+    .filter((category) => category.featuredInNav)
+    .slice(0, 4)
+    .map((category) => ({
+      name: plainTextFromRich(category.name),
+      image: category.image,
+      href: `/br-materials/${category.slug}`,
+    }));
+
+  return {
+    productsLinks,
+    solutionsLinks,
+    productFeatures,
+    solutionFeatures,
+    byMaterialsLinks,
+    byMaterialFeatures,
+  };
 }
 
 export type NavPayload = ReturnType<typeof buildNavCatalog>;

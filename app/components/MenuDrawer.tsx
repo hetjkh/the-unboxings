@@ -26,6 +26,7 @@ const defaultProductsLinks = [
 
 const primaryLinks = [
   { label: "Collections", panel: "products" as MenuPanel },
+  { label: "By Materials", panel: "materials" as MenuPanel },
   { label: "By Industry", href: "/industries" },
   { label: "Brand Stories", href: "/inspiration-gallery" },
   { label: "Behind the Design", href: "/behind-the-design" },
@@ -101,12 +102,13 @@ const defaultProductFeatures = [
   },
 ];
 
-type MenuPanel = "main" | "products" | "industries";
+type MenuPanel = "main" | "products" | "materials" | "industries";
 
 const panelOffset: Record<MenuPanel, number> = {
   main: 0,
   products: 1,
-  industries: 2,
+  materials: 2,
+  industries: 3,
 };
 
 function CloseIcon() {
@@ -145,6 +147,10 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
   const [activePanel, setActivePanel] = useState<MenuPanel>("main");
   const [productsLinks, setProductsLinks] = useState(defaultProductsLinks);
   const [productFeatures, setProductFeatures] = useState(defaultProductFeatures);
+  const [byMaterialsLinks, setByMaterialsLinks] = useState<{ label: string; href: string }[]>([]);
+  const [byMaterialFeatures, setByMaterialFeatures] = useState<
+    { name: string; image: string; href: string }[]
+  >([]);
   const [industriesLinks] = useState(defaultIndustriesLinks);
   const [industryFeatures] = useState(defaultIndustryFeatures);
 
@@ -161,6 +167,8 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
         navLoadedRef.current = true;
         if (nav.productsLinks?.length) setProductsLinks(nav.productsLinks);
         if (nav.productFeatures?.length) setProductFeatures(nav.productFeatures);
+        if (nav.byMaterialsLinks?.length) setByMaterialsLinks(nav.byMaterialsLinks);
+        if (nav.byMaterialFeatures?.length) setByMaterialFeatures(nav.byMaterialFeatures);
       })
       .catch(() => {
         // Keep defaults when nav API is unavailable.
@@ -406,6 +414,69 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
                     </a>
                   </li>
                 ))}
+              </ul>
+            </nav>
+
+            {/* ── By Materials Panel ── */}
+            <nav
+              aria-label="By Materials"
+              data-panel="materials"
+              inert={activePanel !== "materials"}
+              className="flex h-full min-w-full flex-[0_0_100%] flex-col overflow-y-auto overscroll-y-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10"
+            >
+              <h2 tabIndex={-1} className="m-0 text-[clamp(1.75rem,8vw,2.5rem)] leading-tight outline-none md:text-[48px] md:leading-[56px] font-light tracking-[-0.03em] text-black uppercase">
+                By Materials
+              </h2>
+
+              {byMaterialFeatures.length > 0 ? (
+                <div className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4">
+                  {byMaterialFeatures.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="group flex flex-col no-underline"
+                    >
+                      <div className="relative w-full aspect-square overflow-hidden bg-white">
+                        <CmsImage
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          className="object-cover object-center"
+                          sizes="(max-width: 767px) 45vw, 280px"
+                        />
+                      </div>
+                      <span className="mt-1 text-sm leading-5 font-normal text-black">
+                        {item.name}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+
+              <ul className="m-0 mt-10 list-none p-0">
+                <li>
+                  <a
+                    href="/br-materials"
+                    className="block py-2.5 text-base leading-6 font-bold text-black no-underline md:py-2"
+                  >
+                    View all
+                  </a>
+                </li>
+                {byMaterialsLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="block py-2.5 text-base leading-6 font-normal text-black no-underline md:py-2"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                {byMaterialsLinks.length === 0 ? (
+                  <li className="py-2.5 text-sm leading-5 text-black/45">
+                    Categories will appear here once added in admin.
+                  </li>
+                ) : null}
               </ul>
             </nav>
 

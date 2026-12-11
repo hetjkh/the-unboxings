@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCatalog } from "@/lib/cms/queries";
+import { getBrCatalog } from "@/lib/cms/br-queries";
 import { getBrandStories, getResources } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -13,6 +14,7 @@ const STATIC_ROUTES: Array<{
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact-us", changeFrequency: "monthly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/br-materials", changeFrequency: "weekly", priority: 0.85 },
   { path: "/materials", changeFrequency: "monthly", priority: 0.75 },
   { path: "/industries", changeFrequency: "monthly", priority: 0.75 },
   { path: "/solutions", changeFrequency: "monthly", priority: 0.8 },
@@ -39,8 +41,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let dynamicEntries: MetadataRoute.Sitemap = [];
 
   try {
-    const [catalog, brandStories, resources] = await Promise.all([
+    const [catalog, brCatalog, brandStories, resources] = await Promise.all([
       getCatalog(),
+      getBrCatalog(),
       getBrandStories(),
       getResources(),
     ]);
@@ -59,6 +62,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
+    const brCategoryEntries: MetadataRoute.Sitemap = brCatalog.categories.map((category) => ({
+      url: absoluteUrl(`/br-materials/${category.slug}`),
+      lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
+    const brProductEntries: MetadataRoute.Sitemap = brCatalog.products.map((product) => ({
+      url: absoluteUrl(`/br-materials/${product.categorySlug}/${product._id}`),
+      lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    }));
+
     const storyEntries: MetadataRoute.Sitemap = brandStories.map((story) => ({
       url: absoluteUrl(`/brand-stories/${story.slug}`),
       lastModified: now,
@@ -73,7 +90,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.65,
     }));
 
-    dynamicEntries = [...categoryEntries, ...productEntries, ...storyEntries, ...resourceEntries];
+    dynamicEntries = [
+      ...categoryEntries,
+      ...productEntries,
+      ...brCategoryEntries,
+      ...brProductEntries,
+      ...storyEntries,
+      ...resourceEntries,
+    ];
   } catch {
     // Sitemap still returns static routes if CMS is unavailable.
   }

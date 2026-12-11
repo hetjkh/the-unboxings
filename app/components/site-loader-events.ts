@@ -22,13 +22,17 @@ export function isCollectionImagesReady() {
   return collectionImagesReady;
 }
 
-/** Product listing pages only — not product detail (`/products/cat/id`). */
-export function isCollectionPath(pathname = typeof window !== "undefined" ? window.location.pathname : "") {
-  if (pathname === "/products") return true;
-  if (!pathname.startsWith("/products/")) return false;
-  const rest = pathname.slice("/products/".length).replace(/\/$/, "");
+function isSingleSegmentUnder(base: string, pathname: string) {
+  if (pathname === base) return true;
+  if (!pathname.startsWith(`${base}/`)) return false;
+  const rest = pathname.slice(base.length + 1).replace(/\/$/, "");
   // One segment = category grid. Two+ = product detail (skip full-site loader).
   return rest.length > 0 && !rest.includes("/");
+}
+
+/** Product listing pages only — not product detail (`/products/cat/id`). */
+export function isCollectionPath(pathname = typeof window !== "undefined" ? window.location.pathname : "") {
+  return isSingleSegmentUnder("/products", pathname) || isSingleSegmentUnder("/br-materials", pathname);
 }
 
 export function isBrandLoaderPath(pathname: string) {
@@ -36,9 +40,12 @@ export function isBrandLoaderPath(pathname: string) {
 }
 
 export function isProductDetailPath(pathname = typeof window !== "undefined" ? window.location.pathname : "") {
-  if (!pathname.startsWith("/products/")) return false;
-  const rest = pathname.slice("/products/".length).replace(/\/$/, "");
-  return rest.includes("/");
+  for (const base of ["/products", "/br-materials"] as const) {
+    if (!pathname.startsWith(`${base}/`)) continue;
+    const rest = pathname.slice(base.length + 1).replace(/\/$/, "");
+    if (rest.includes("/")) return true;
+  }
+  return false;
 }
 
 export function signalHeroVideoReady() {

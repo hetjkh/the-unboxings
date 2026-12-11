@@ -10,20 +10,24 @@ export default function ProductGrid({
   categories,
   /** Use only when this grid is the page LCP (e.g. /products with no hero). */
   priorityFirst = false,
+  /** Base path for category/product links. Defaults to products catalog. */
+  hrefPrefix = "/products",
 }: {
   items: readonly GridProduct[];
   categories: readonly Category[];
   priorityFirst?: boolean;
+  hrefPrefix?: string;
 }) {
   const categoryName = (slug: string) =>
     plainTextFromRich(categories.find((category) => category.slug === slug)?.name ?? "Products");
+  const base = hrefPrefix.replace(/\/$/, "");
 
   return (
     <div className="grid grid-cols-2 items-stretch gap-0 lg:grid-cols-4">
       {items.map((product, index) => {
         const name = plainTextFromRich(product.name);
         const category = categoryName(product.categorySlug);
-        const href = `/products/${product.categorySlug}/${product._id}`;
+        const href = `${base}/${product.categorySlug}/${product._id}`;
         const isLcp = priorityFirst && index === 0;
 
         return (

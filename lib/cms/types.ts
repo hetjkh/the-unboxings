@@ -58,7 +58,18 @@ export interface CatalogData {
   pageHeroes: PageHero[];
 }
 
+/** BR Materials uses the same category/product shape, separate Mongo collections. */
+export type BrCategory = Category;
+export type BrProduct = Product;
+
+export interface BrCatalogData {
+  categories: BrCategory[];
+  products: BrProduct[];
+}
+
 export type CategoryInput = Omit<Category, "_id" | "createdAt" | "updatedAt">;
 export type ProductInput = Omit<Product, "_id" | "createdAt" | "updatedAt">;
 export type SolutionInput = Omit<Solution, "_id" | "createdAt" | "updatedAt">;
 export type PageHeroInput = Omit<PageHero, "_id" | "createdAt" | "updatedAt">;
+export type BrCategoryInput = CategoryInput;
+export type BrProductInput = ProductInput;

@@ -7,6 +7,7 @@ const quickLinks = [
   { label: "Products", href: "/products" },
   { label: "Gift by Industry", href: "/industries" },
   { label: "Solutions", href: "/solutions" },
+  { label: "By Materials", href: "/br-materials" },
   { label: "Material Library", href: "/materials" },
   { label: "Behind the Design", href: "/behind-the-design" },
   { label: "Brand Stories", href: "/inspiration-gallery" },
