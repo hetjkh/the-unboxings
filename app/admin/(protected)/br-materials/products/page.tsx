@@ -112,13 +112,22 @@ export default function AdminBrProductsPage() {
               value={form.categorySlug}
               onChange={(event) => setForm({ ...form, categorySlug: event.target.value })}
               className="h-10 border border-black/15 px-3 text-sm"
+              disabled={categories.length === 0}
             >
+              {categories.length === 0 ? (
+                <option value="">Loading categories…</option>
+              ) : null}
               {categories.map((category) => (
                 <option key={category._id} value={category.slug}>
                   {plainTextFromRich(category.name)}
                 </option>
               ))}
             </select>
+            {!loading && categories.length === 0 ? (
+              <p className="m-0 text-[11px] text-red-600">
+                No categories found. Open Dashboard and click “Import material categories”, then refresh this page.
+              </p>
+            ) : null}
           </label>
           <ImageField label="Product image" value={form.image} onChange={(value) => setForm({ ...form, image: value })} />
           <TextField label="Description" value={form.description} onChange={(value) => setForm({ ...form, description: value })} multiline />
