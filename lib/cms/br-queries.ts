@@ -90,7 +90,7 @@ export async function getBrProductById(id: string): Promise<BrProduct | undefine
   return catalog.products.find((product) => product._id === id);
 }
 
-/** Seed BR Materials into Mongo when brCategories is empty. Safe to call after main catalog seed. */
+/** Seed By Materials categories (Acrylic, Wood, …) when brCategories is empty. Products stay empty for admin. */
 export async function seedBrMaterials(): Promise<{ seeded: boolean; message: string }> {
   if (!isMongoConfigured()) {
     return { seeded: false, message: "MongoDB is not configured" };
@@ -99,12 +99,25 @@ export async function seedBrMaterials(): Promise<{ seeded: boolean; message: str
   const db = await getDb();
   const categoryCount = await db.collection("brCategories").countDocuments();
   if (categoryCount > 0) {
-    return { seeded: false, message: "BR Materials already seeded" };
+    return { seeded: false, message: "By Materials categories already exist" };
   }
 
-  // No default categories — create them in admin (same as Collections).
+  const catalog = staticBrCatalog();
+  if (catalog.categories.length === 0) {
+    return { seeded: false, message: "No By Materials categories defined in seed data" };
+  }
+
+  const timestamp = nowIso();
+  await db.collection("brCategories").insertMany(
+    catalog.categories.map(({ _id, ...category }) => ({
+      ...category,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    })),
+  );
+
   return {
-    seeded: false,
-    message: "BR Materials has no default seed. Add categories and products in Admin → BR Categories / BR Products.",
+    seeded: true,
+    message: `Imported ${catalog.categories.length} By Materials categories. Add products in Admin → By Mat. Products.`,
   };
 }
