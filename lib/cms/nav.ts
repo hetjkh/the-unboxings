@@ -40,16 +40,8 @@ export function buildNavCatalog(catalog: NavCatalog) {
   const byMaterialsLinks = brCategories.map((category) => ({
     label: plainTextFromRich(category.name),
     href: `/br-materials/${category.slug}`,
+    image: category.image,
   }));
-
-  const byMaterialFeatures = brCategories
-    .filter((category) => category.featuredInNav)
-    .slice(0, 4)
-    .map((category) => ({
-      name: plainTextFromRich(category.name),
-      image: category.image,
-      href: `/br-materials/${category.slug}`,
-    }));
 
   return {
     productsLinks,
@@ -57,7 +49,6 @@ export function buildNavCatalog(catalog: NavCatalog) {
     productFeatures,
     solutionFeatures,
     byMaterialsLinks,
-    byMaterialFeatures,
   };
 }
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
@@ -79,13 +78,10 @@ export default async function BrMaterialCategoryPage({ params }: { params: Promi
           </div>
         </section>
 
-        <div className="flex items-center justify-between gap-3 border-b border-[#dedede] px-5 py-3 text-xs sm:px-8 sm:py-4 md:px-16">
+        <div className="border-b border-[#dedede] px-5 py-3 text-xs sm:px-8 sm:py-4 md:px-16">
           <span>
             {categoryProducts.length} {categoryProducts.length === 1 ? "product" : "products"}
           </span>
-          <Link href="/br-materials" className="shrink-0 text-black no-underline">
-            View all By Materials
-          </Link>
         </div>
 
         {categoryProducts.length ? (

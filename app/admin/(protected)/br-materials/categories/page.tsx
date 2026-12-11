@@ -133,7 +133,7 @@ export default function AdminBrCategoriesPage() {
             </select>
           </label>
           <NumberField label="Sort order" value={form.sortOrder} onChange={(value) => setForm({ ...form, sortOrder: value })} />
-          <CheckboxField label="Show as featured tile in By Materials menu" checked={form.featuredInNav} onChange={(value) => setForm({ ...form, featuredInNav: value })} />
+          <CheckboxField label="Featured (optional)" checked={form.featuredInNav} onChange={(value) => setForm({ ...form, featuredInNav: value })} />
           <div className="flex gap-3">
             <button type="submit" className="h-10 bg-black px-5 text-xs font-bold text-white uppercase">
               {editingId ? "Update" : "Create"}

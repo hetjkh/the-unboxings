@@ -102,6 +102,21 @@ const defaultProductFeatures = [
   },
 ];
 
+const defaultByMaterialsLinks = [
+  { label: "Acrylic", href: "/br-materials/acrylic", image: "/materials/tiles/acrylic.webp" },
+  { label: "Wood", href: "/br-materials/wood", image: "/materials/tiles/wood.webp" },
+  { label: "Leather", href: "/br-materials/leather", image: "/materials/tiles/leather.webp" },
+  { label: "Marble", href: "/br-materials/marble", image: "/materials/tiles/marble.webp" },
+  { label: "Brass", href: "/br-materials/brass", image: "/materials/tiles/brass.webp" },
+  { label: "Steel", href: "/br-materials/steel", image: "/materials/tiles/steel.webp" },
+  { label: "Crystal", href: "/br-materials/crystal", image: "/materials/tiles/crystal.webp" },
+  { label: "Resin", href: "/br-materials/resin", image: "/materials/tiles/resin.webp" },
+  { label: "Fabric", href: "/br-materials/fabric", image: "/materials/tiles/fabric.webp" },
+  { label: "Glass", href: "/br-materials/glass", image: "/materials/tiles/glass.webp" },
+  { label: "Concrete", href: "/br-materials/concrete", image: "/materials/tiles/concrete.webp" },
+  { label: "Recycled", href: "/br-materials/recycled", image: "/materials/tiles/recycled.webp" },
+];
+
 type MenuPanel = "main" | "products" | "materials" | "industries";
 
 const panelOffset: Record<MenuPanel, number> = {
@@ -147,10 +162,7 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
   const [activePanel, setActivePanel] = useState<MenuPanel>("main");
   const [productsLinks, setProductsLinks] = useState(defaultProductsLinks);
   const [productFeatures, setProductFeatures] = useState(defaultProductFeatures);
-  const [byMaterialsLinks, setByMaterialsLinks] = useState<{ label: string; href: string }[]>([]);
-  const [byMaterialFeatures, setByMaterialFeatures] = useState<
-    { name: string; image: string; href: string }[]
-  >([]);
+  const [byMaterialsLinks, setByMaterialsLinks] = useState(defaultByMaterialsLinks);
   const [industriesLinks] = useState(defaultIndustriesLinks);
   const [industryFeatures] = useState(defaultIndustryFeatures);
 
@@ -167,8 +179,8 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
         navLoadedRef.current = true;
         if (nav.productsLinks?.length) setProductsLinks(nav.productsLinks);
         if (nav.productFeatures?.length) setProductFeatures(nav.productFeatures);
+        // Keep mock defaults when CMS returns empty / still loading seed.
         if (nav.byMaterialsLinks?.length) setByMaterialsLinks(nav.byMaterialsLinks);
-        if (nav.byMaterialFeatures?.length) setByMaterialFeatures(nav.byMaterialFeatures);
       })
       .catch(() => {
         // Keep defaults when nav API is unavailable.
@@ -424,60 +436,69 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
               inert={activePanel !== "materials"}
               className="flex h-full min-w-full flex-[0_0_100%] flex-col overflow-y-auto overscroll-y-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10"
             >
-              <h2 tabIndex={-1} className="m-0 text-[clamp(1.75rem,8vw,2.5rem)] leading-tight outline-none md:text-[48px] md:leading-[56px] font-light tracking-[-0.03em] text-black uppercase">
-                By Materials
-              </h2>
+              <div className="border-b border-black/10 pb-5">
+                <p className="m-0 text-[10px] font-medium tracking-[0.22em] text-black/35 uppercase">
+                  Material catalog
+                </p>
+                <h2
+                  tabIndex={-1}
+                  className="m-0 mt-2 text-[clamp(1.75rem,8vw,2.5rem)] leading-tight outline-none md:text-[48px] md:leading-[56px] font-light tracking-[-0.03em] text-black uppercase"
+                >
+                  By Materials
+                </h2>
+              </div>
 
-              {byMaterialFeatures.length > 0 ? (
-                <div className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4">
-                  {byMaterialFeatures.map((item) => (
+              {byMaterialsLinks.length > 0 ? (
+                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-7">
+                  {byMaterialsLinks.map((link, index) => (
                     <a
-                      key={item.name}
-                      href={item.href}
-                      className="group flex flex-col no-underline"
+                      key={link.href}
+                      href={link.href}
+                      className="group relative block aspect-[4/5] overflow-hidden bg-[#111] no-underline outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
                     >
-                      <div className="relative w-full aspect-square overflow-hidden bg-white">
-                        <CmsImage
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          className="object-cover object-center"
-                          sizes="(max-width: 767px) 45vw, 280px"
-                        />
-                      </div>
-                      <span className="mt-1 text-sm leading-5 font-normal text-black">
-                        {item.name}
+                      <CmsImage
+                        src={link.image}
+                        alt={link.label}
+                        fill
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
+                        sizes="(max-width: 767px) 45vw, 280px"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"
+                      />
+                      <span className="absolute top-3 left-3 text-[10px] font-medium tracking-[0.16em] text-white/55 transition-colors duration-300 group-hover:text-white/85">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
+                      <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
+                        <span className="block text-sm leading-5 font-medium tracking-[0.04em] text-white uppercase transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                          {link.label}
+                        </span>
+                        <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-white/0 uppercase transition-all duration-500 group-hover:text-white/70">
+                          Explore
+                          <span
+                            aria-hidden="true"
+                            className="inline-block translate-x-0 transition-transform duration-500 group-hover:translate-x-1"
+                          >
+                            →
+                          </span>
+                        </span>
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                        style={{
+                          boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.22)",
+                        }}
+                      />
                     </a>
                   ))}
                 </div>
-              ) : null}
-
-              <ul className="m-0 mt-10 list-none p-0">
-                <li>
-                  <a
-                    href="/br-materials"
-                    className="block py-2.5 text-base leading-6 font-bold text-black no-underline md:py-2"
-                  >
-                    View all
-                  </a>
-                </li>
-                {byMaterialsLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="block py-2.5 text-base leading-6 font-normal text-black no-underline md:py-2"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                {byMaterialsLinks.length === 0 ? (
-                  <li className="py-2.5 text-sm leading-5 text-black/45">
-                    Categories will appear here once added in admin.
-                  </li>
-                ) : null}
-              </ul>
+              ) : (
+                <p className="mt-8 text-sm leading-5 text-black/45">
+                  Categories will appear here once added in admin.
+                </p>
+              )}
             </nav>
 
             {/* ── By Industry Panel ── */}
