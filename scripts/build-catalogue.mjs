@@ -39,10 +39,15 @@ async function item(name, caption, reference, extraClass = '') {
 }
 const logoData = `data:image/svg+xml;base64,${(await fs.readFile(path.join(root, 'public/The-Unboxing.svg'))).toString('base64')}`;
 const logo = `<img class="logo" src="${logoData}" alt="The Unboxing">`;
+const coverHeroData = `data:image/jpeg;base64,${(await fs.readFile(path.join(root, 'public/catalouge/cover/marble-chess-hero.jpg'))).toString('base64')}`;
 const pages = [];
 const pageLabels = [];
 function page(number, label, body, className = '', runningLabel = 'The selected collections') {
   pageLabels.push(label);
+  if (className === 'cover') {
+    pages.push(`<div class="page-shell"><section class="sheet ${className}" id="page-${number}" aria-label="Page ${number}: ${escape(label)}">${body}</section></div>`);
+    return;
+  }
   pages.push(`<div class="page-shell"><section class="sheet ${className}" id="page-${number}" aria-label="Page ${number}: ${escape(label)}"><div class="running">${logo}<span>${escape(runningLabel)}</span></div><div class="page-body">${body}</div><footer class="folio"><span>The Unboxing</span><span>${escape(label)}</span><span>${String(number).padStart(2, '0')} / 12</span></footer></section></div>`);
 }
 function heading(kicker, title, description = '') {
@@ -50,9 +55,16 @@ function heading(kicker, title, description = '') {
 }
 
 page(1, 'The art of giving', `
-  <div class="cover-heading"><span class="kicker">Corporate gifts · Branded merchandise · Experiences</span><h1>Make it<em>memorable.</em></h1></div>
-  <div class="cover-art"><span class="cover-aside">Considered objects. Lasting impressions.</span>${await photo('The Architectural Chess Set')}</div>
-  <div class="cover-bottom"><p>A collection of thoughtful gifts,<br>designed around your brand.</p><p class="cover-caption"><b>The Architectural Chess Set</b>Marble, brushed brass and a different perspective.</p></div>
+  <div class="cover-photo-full"><img src="${coverHeroData}" alt="Luxury marble chess set with gold accents" decoding="sync"></div>
+  <div class="cover-content">
+    <div class="running">${logo}<span>Product catalogue / Selected edition</span></div>
+    <div class="page-body">
+      <div class="cover-heading"><span class="kicker">Corporate gifts · Branded merchandise · Experiences</span><h1>Make it<em>memorable.</em></h1></div>
+      <div class="cover-art"><span class="cover-aside">Considered objects. Lasting impressions.</span></div>
+      <div class="cover-bottom"><p>A collection of thoughtful gifts,<br>designed around your brand.</p><p class="cover-caption"><b>Marble Chess Set</b>Black and white marble, gold accents — a different perspective.</p></div>
+    </div>
+    <footer class="folio"><span>The Unboxing</span><span>The art of giving</span><span>01 / 12</span></footer>
+  </div>
 `, 'cover', 'Product catalogue / Selected edition');
 
 page(2, 'Events & experiences', `

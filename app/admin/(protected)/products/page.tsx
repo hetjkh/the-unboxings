@@ -7,6 +7,8 @@ import { cmsFetch, ImageField, NumberField, TextField } from "../../components/A
 import { plainTextFromRich } from "@/lib/cms/rich-text";
 import type { Category, Product } from "@/lib/cms/types";
 
+const LAST_CATEGORY_KEY = "admin:lastProductCategory";
+
 const emptyProduct = (): Omit<Product, "_id" | "createdAt" | "updatedAt"> => ({
   name: "",
   categorySlug: "",
@@ -14,6 +16,22 @@ const emptyProduct = (): Omit<Product, "_id" | "createdAt" | "updatedAt"> => ({
   description: "",
   sortOrder: 0,
 });
+
+function nextSortOrder(products: Product[], categorySlug: string) {
+  const inCategory = products.filter((product) => product.categorySlug === categorySlug);
+  if (inCategory.length === 0) return 1;
+  return Math.max(...inCategory.map((product) => product.sortOrder)) + 1;
+}
+
+function readLastCategory() {
+  if (typeof window === "undefined") return "";
+  return window.localStorage.getItem(LAST_CATEGORY_KEY) ?? "";
+}
+
+function saveLastCategory(slug: string) {
+  if (!slug || typeof window === "undefined") return;
+  window.localStorage.setItem(LAST_CATEGORY_KEY, slug);
+}
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -32,20 +50,52 @@ export default function AdminProductsPage() {
     ]);
     setProducts(productData);
     setCategories(categoryData);
-    if (!form.categorySlug && categoryData[0]) {
-      setForm((current) => ({ ...current, categorySlug: categoryData[0].slug }));
-    }
     setLoading(false);
+    return { productData, categoryData };
   }
 
   useEffect(() => {
-    void loadData();
+    void (async () => {
+      const { productData, categoryData } = await loadData();
+      setForm((current) => {
+        if (current.categorySlug || editingId) return current;
+        const saved = readLastCategory();
+        const categorySlug =
+          (saved && categoryData.some((category) => category.slug === saved) ? saved : null) ??
+          categoryData[0]?.slug ??
+          "";
+        return {
+          ...current,
+          categorySlug,
+          sortOrder: nextSortOrder(productData, categorySlug),
+        };
+      });
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function resetForm() {
-    setForm({ ...emptyProduct(), categorySlug: categories[0]?.slug ?? "" });
+  function resetForm(productData = products, categorySlug = form.categorySlug) {
+    const nextCategory =
+      (categorySlug && categories.some((category) => category.slug === categorySlug)
+        ? categorySlug
+        : null) ??
+      categories[0]?.slug ??
+      "";
+    setForm({
+      ...emptyProduct(),
+      categorySlug: nextCategory,
+      sortOrder: nextSortOrder(productData, nextCategory),
+    });
     setEditingId(null);
+  }
+
+  function handleCategoryChange(categorySlug: string) {
+    saveLastCategory(categorySlug);
+    setForm((current) => ({
+      ...current,
+      categorySlug,
+      sortOrder: editingId ? current.sortOrder : nextSortOrder(products, categorySlug),
+    }));
   }
 
   async function handleSubmit(event: React.FormEvent) {
@@ -53,6 +103,7 @@ export default function AdminProductsPage() {
     setMessage("");
 
     try {
+      const categorySlug = form.categorySlug;
       if (editingId) {
         await cmsFetch(`/api/cms/products/${editingId}`, {
           method: "PUT",
@@ -68,8 +119,9 @@ export default function AdminProductsPage() {
         });
         setMessage("Product created");
       }
-      resetForm();
-      await loadData();
+      saveLastCategory(categorySlug);
+      const { productData } = await loadData();
+      resetForm(productData, categorySlug);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Save failed");
     }
@@ -78,7 +130,13 @@ export default function AdminProductsPage() {
   async function handleDelete(id: string) {
     if (!confirm("Delete this product?")) return;
     await cmsFetch(`/api/cms/products/${id}`, { method: "DELETE" });
-    await loadData();
+    const { productData } = await loadData();
+    if (!editingId) {
+      setForm((current) => ({
+        ...current,
+        sortOrder: nextSortOrder(productData, current.categorySlug),
+      }));
+    }
   }
 
   function startEdit(product: Product) {
@@ -106,7 +164,7 @@ export default function AdminProductsPage() {
             <span className="font-medium text-black/70">Category</span>
             <select
               value={form.categorySlug}
-              onChange={(event) => setForm({ ...form, categorySlug: event.target.value })}
+              onChange={(event) => handleCategoryChange(event.target.value)}
               className="h-10 border border-black/15 px-3 text-sm"
             >
               {categories.map((category) => (
@@ -118,13 +176,22 @@ export default function AdminProductsPage() {
           </label>
           <ImageField label="Product image" value={form.image} onChange={(value) => setForm({ ...form, image: value })} />
           <TextField label="Description" value={form.description} onChange={(value) => setForm({ ...form, description: value })} multiline />
-          <NumberField label="Sort order" value={form.sortOrder} onChange={(value) => setForm({ ...form, sortOrder: value })} />
+          <div className="grid gap-1">
+            <NumberField label="Sort order" value={form.sortOrder} onChange={(value) => setForm({ ...form, sortOrder: value })} />
+            {!editingId ? (
+              <p className="m-0 text-[11px] text-black/45">Auto-set to next number in this category. You can still override it.</p>
+            ) : null}
+          </div>
           <div className="flex gap-3">
             <button type="submit" className="h-10 bg-black px-5 text-xs font-bold text-white uppercase">
               {editingId ? "Update" : "Create"}
             </button>
             {editingId ? (
-              <button type="button" onClick={resetForm} className="h-10 border border-black px-5 text-xs font-bold uppercase">
+              <button
+                type="button"
+                onClick={() => resetForm(products, readLastCategory() || form.categorySlug)}
+                className="h-10 border border-black px-5 text-xs font-bold uppercase"
+              >
                 Cancel
               </button>
             ) : null}
@@ -153,7 +220,9 @@ export default function AdminProductsPage() {
                 </div>
                 <div>
                   <h3 className="m-0 text-sm font-semibold">{plainTextFromRich(product.name)}</h3>
-                  <p className="m-0 mt-1 text-xs text-black/50">{product.categorySlug}</p>
+                  <p className="m-0 mt-1 text-xs text-black/50">
+                    {product.categorySlug} · sort {product.sortOrder}
+                  </p>
                   <p className="m-0 mt-2 line-clamp-3 text-xs text-black/60">{plainTextFromRich(product.description)}</p>
                 </div>
                 <div className="flex flex-col gap-2">
