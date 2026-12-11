@@ -1,6 +1,6 @@
 {
-  "source": "https://theunboxing.ae/api/catalog",
-  "retrievedAt": "2026-09-23T16:31:41.924Z",
+  "source": "https://www.theunboxing.ae/api/catalog",
+  "retrievedAt": "2026-12-11T16:15:39.381Z",
   "products": [
     {
       "id": "6a952087d321235d6375fc5a",
@@ -246,6 +246,1175 @@
       "category": "packaging-solutions",
       "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789122869132-chatgpt-image-sep-11-2026-02-33-49-pm.webp",
       "description": "Hinged rigid boxes with custom inserts, designed around the bottle and the first reveal."
+    },
+    {
+      "id": "6a946556d350e42befd3311f",
+      "name": "The Alliance",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788951561772-chatgpt-image-sep-9-2026-02-58-18-pm.webp",
+      "description": "A refined fusion of natural wood and contemporary black metal, designed to celebrate partnerships built on trust, collaboration and shared success. A recognition piece that gives lasting form to relationships that move businesses forward."
+    },
+    {
+      "id": "6a9467ddd350e42befd33121",
+      "name": "The Bridge",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788951670176-chatgpt-image-sep-9-2026-03-00-32-pm.webp",
+      "description": "Two architectural forms united by a single golden connection—symbolizing collaboration, trust and shared ambition. Designed to recognize partnerships that create something stronger together. 1/2"
+    },
+    {
+      "id": "6a952e1aa5eb28c6497745a7",
+      "name": "The Executive Card Sculpture",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788983503577-chatgpt-image-sep-9-2026-11-51-29-pm.webp",
+      "description": "A contemporary business card holder crafted from optical-clear acrylic with brushed-brass detailing , creating the illusion that cards are suspended within the structure."
+    },
+    {
+      "id": "6a946fb7899aa2cb1a0cd821",
+      "name": "The Foundation",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952075971-chatgpt-image-sep-9-2026-03-01-51-pm.webp",
+      "description": "A bold composition of marble, brushed gold and crystal, each layer representing the strength, progress and clarity behind meaningful achievement. Designed to recognize those who build lasting success from the ground up."
+    },
+    {
+      "id": "6a946e35d8bd02a9fef5f160",
+      "name": "The Legacy",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952030788-chatgpt-image-sep-9-2026-03-04-11-pm.webp",
+      "description": "Crafted in rich natural wood with a refined sculptural form, The Legacy celebrates dedication, loyalty and achievements built over time. Designed to honor contributions that deserve to be remembered."
+    },
+    {
+      "id": "6a94668bd350e42befd33120",
+      "name": "The Momentum",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952100604-chatgpt-image-sep-9-2026-03-07-37-pm.webp",
+      "description": "A sculptural expression of continuous movement, combining a flowing form with a refined metallic finish. Designed to recognize individuals whose ambition, energy and contribution keep progress moving forward."
+    },
+    {
+      "id": "6a9469dd2b81b0e17c81c07c",
+      "name": "The Radiance",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952506467-chatgpt-image-sep-9-2026-03-11-19-pm.webp",
+      "description": "A refined optical crystal award illuminated by a cascade of golden detail, symbolizing the impact created by exceptional achievement. Designed to celebrate those whose contribution continues to shine beyond the moment of recognition."
+    },
+    {
+      "id": "6a946ae42b81b0e17c81c07d",
+      "name": "The Ripple",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952490032-chatgpt-image-sep-9-2026-03-14-39-pm.webp",
+      "description": "Concentric golden rings radiate from a single centre, symbolizing how one achievement can inspire change far beyond the moment itself. Designed to recognize individuals whose contribution creates a lasting ripple of impact."
+    },
+    {
+      "id": "6a9468e32b81b0e17c81c07b",
+      "name": "The Spiral",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952615019-chatgpt-image-sep-9-2026-03-16-34-pm.webp",
+      "description": "A continuous sculptural form that rises through movement and change, symbolizing ambition, evolution and ongoing achievement. Designed to recognize those who keep pushing forward."
+    },
+    {
+      "id": "6a94a3b0e5eb68ba86277a54",
+      "name": "Bamboo Executive Writing Set",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788879214452-01.webp",
+      "description": "A refined pen and mechanical pencil set crafted from natural bamboo and recycled metal, presented in a minimalist bamboo case. A sustainable everyday essential designed for modern professionals."
+    },
+    {
+      "id": "6a947970dfeab7f160974227",
+      "name": "Car Cup Tumbler",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788861832275-02.webp",
+      "description": "A sleek insulated tumbler with a slim base designed to fit comfortably into vehicle cup holders. Practical, refined and built to keep your drink at the right temperature wherever the road takes you."
+    },
+    {
+      "id": "6a94a51a90cbbe60505da193",
+      "name": "Coffee-Waste Desk Set",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788879355950-02.webp",
+      "description": "A distinctive desk collection crafted from repurposed coffee grounds and bio-based materials. Featuring a pen holder, organizer tray and coaster, it transforms everyday waste into functional, design-led office essentials."
+    },
+    {
+      "id": "6a9479c2d59dbf2f2a065fe4",
+      "name": "Copper Vacuum Bottle",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788861914191-03.webp",
+      "description": "A contemporary insulated bottle inspired by the timeless character of copper vessels. Its warm metallic finish and vacuum insulation bring together heritage, everyday function and modern design."
+    },
+    {
+      "id": "6a94860edc2b1764124f6325",
+      "name": "Desktop Aroma Object",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788865715895-01.webp",
+      "description": "A sculptural passive diffuser crafted from porous natural stone. Simply add a few drops of fragrance oil and the stone gradually absorbs and releases the scent—no electricity, heat or water required."
+    },
+    {
+      "id": "6a9480e6dfeab7f16097422c",
+      "name": "Flat Water Bottle",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788861986864-04.webp",
+      "description": "A slim, notebook-inspired water bottle designed to slip effortlessly into bags, briefcases and portfolios. Minimal in form, practical in function, and made for modern professionals on the move."
+    },
+    {
+      "id": "6a9fc22eba3459af58ff8e84",
+      "name": "Mini Bluetooth Speaker",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788854822221-02.webp",
+      "description": "A compact architectural speaker crafted with a refined aluminium finish, combining clear wireless sound with a design made to complement modern desks and spaces."
+    },
+    {
+      "id": "6a9487f5dc2b1764124f6326",
+      "name": "Mini Desktop Garden",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788865820884-02.webp",
+      "description": "A sculptural desktop garden combining natural greenery, preserved moss, stone and refined materials. Designed to bring a calming touch of nature to executive desks and modern workspaces."
+    },
+    {
+      "id": "6a94a4cb90cbbe60505da192",
+      "name": "Reclaimed Wood Charging Dock",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788879433968-03.webp",
+      "description": "A sculptural charging dock crafted from reclaimed timber, designed to organize and charge your phone and smartwatch in one place. A sustainable desk essential where natural character meets modern functionality."
+    },
+    {
+      "id": "6a9483374eb2887deb7a88a4",
+      "name": "Rotating Business Card Sculpture",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866085772-03.webp",
+      "description": "A sculptural rotating card holder crafted in refined metal with an executive finish. Designed to keep business cards elegantly displayed while doubling as a distinctive statement piece for the desk."
+    },
+    {
+      "id": "6a9473f9899aa2cb1a0cd822",
+      "name": "Smart Temperature Bottle",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788855055306-03.webp",
+      "description": "A sleek insulated bottle with an integrated digital temperature display, keeping every sip at the perfect temperature while bringing smart functionality to everyday hydration."
+    },
+    {
+      "id": "6a947903d59dbf2f2a065fe3",
+      "name": "Temperature-Controlled Smart Mug",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788862376468-05.webp",
+      "description": "A premium smart mug with an intelligent heating base that keeps your drink at the ideal temperature. Designed for modern desks where thoughtful technology meets everyday comfort."
+    },
+    {
+      "id": "6a949b1ae5eb68ba86277a4e",
+      "name": "The Bakhoor Object",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788868499182-01.webp",
+      "description": "An architectural bakhoor burner crafted with refined stone and metallic detailing. Designed to transform a traditional fragrance ritual into a contemporary statement piece for executive spaces."
+    },
+    {
+      "id": "6a947b1fdfeab7f160974229",
+      "name": "The Desk Ritual",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788862210254-06.webp",
+      "description": "A refined ceramic mug paired with a natural-stone coaster and miniature coffee spoon. Thoughtfully designed to turn an everyday coffee break into a simple, elevated ritual."
+    },
+    {
+      "id": "6a9499b8be9440b41700c728",
+      "name": "The Executive Timepiece Box",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788873985715-03.webp",
+      "description": "A refined executive presentation box featuring a premium timepiece, cufflink compartment, valet storage and personalized detailing. Designed to celebrate leadership, partnerships and meaningful milestones."
+    },
+    {
+      "id": "6a949d3c0159b88005a5b6d9",
+      "name": "The Founder’S Desk Set",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788874008990-05.webp",
+      "description": "A bespoke executive desk collection personalized around the recipient’s name, initials and story. Combining refined leather, metallic detailing and coordinated desk essentials, each set is designed as a personal statement of leadership and achievement."
+    },
+    {
+      "id": "6a9528e6d263ee673f862ba6",
+      "name": "The Luxury Coffee Sculpture",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788983806846-chatgpt-image-sep-9-2026-11-56-31-pm.webp",
+      "description": "A sculptural manual coffee brewer combining borosilicate glass, rich walnut and brushed brass detailing . Designed as both a functional brewing piece and a sophisticated display object, bringing craftsmanship and ritual to executive offices, lounges and premium spaces."
+    },
+    {
+      "id": "6a94713cd8bd02a9fef5f161",
+      "name": "The Magnetic Cable Organizer",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788855016243-04.webp",
+      "description": "A refined magnetic system that keeps essential charging cables organized, accessible and exactly where they belong. Designed to bring effortless order to the modern workspace."
+    },
+    {
+      "id": "6a94a208e5eb68ba86277a53",
+      "name": "The Natural Aroma Stone",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788879970867-06.webp",
+      "description": "A passive fragrance diffuser crafted from naturally porous stone that gently absorbs and releases fragrance oil over time. An electricity-free, reusable way to bring subtle scent to desks, homes and workspaces."
+    },
+    {
+      "id": "6a949f64e5eb68ba86277a50",
+      "name": "The Reclaimed Desk Object",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788880055610-07.webp",
+      "description": "A sculptural desk organizer crafted from reclaimed timber and recycled aluminium. Designed to give repurposed materials a second life while bringing natural character and considered functionality to the modern workspace."
+    },
+    {
+      "id": "6a9463cad350e42befd3311e",
+      "name": "THE PINNACLE - Where achievement takes form.",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952677870-chatgpt-image-sep-9-2026-03-17-44-pm.webp",
+      "description": "A sculptural fusion of faceted crystal and warm gold metal, designed to celebrate those who rise above expectations. A timeless recognition piece created to be displayed long after the moment has passed."
+    },
+    {
+      "id": "6aa294d4fbf21b96eb1e7026",
+      "name": "Interactive Product Display",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039825332-chatgpt-image-sep-10-2026-03-07-49-pm.webp",
+      "description": "An immersive display that allows guests to explore products, discover features and interact with the brand through digital touchpoints. Transforms a traditional product showcase into an engaging, hands-on brand experience."
+    },
+    {
+      "id": "6aa2d34ca850decc85439bb0",
+      "name": "Executive Gifting Lounge",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055817682-chatgpt-image-sep-10-2026-07-36-54-pm.webp",
+      "description": "A sophisticated gifting space where VIP guests and business leaders can explore a curated selection of premium, personalized gifts. Combines exclusivity, thoughtful presentation and elevated service to create a memorable experience that strengthens valuable relationships."
+    },
+    {
+      "id": "6aa2d327af49c4fefa09839a",
+      "name": "Mystery Gift Wall",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055779627-chatgpt-image-sep-10-2026-07-38-47-pm.webp",
+      "description": "An interactive gifting experience where guests select a mystery box and discover a curated surprise hidden inside. Combines anticipation, discovery and premium gifting to create a playful and memorable brand moment."
+    },
+    {
+      "id": "6aa2d23da850decc85439bae",
+      "name": "Wellness Gifting Bar",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055576749-chatgpt-image-sep-10-2026-07-52-16-pm.webp",
+      "description": "A thoughtfully curated experience where guests can explore wellness essentials designed around relaxation, movement, mindfulness and everyday wellbeing. Combines personalized gifting with a calming, premium environment to create a meaningful brand experience guests can take home."
+    },
+    {
+      "id": "6aa2cfeba850decc85439bab",
+      "name": "Curated Gift Boutique",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789054928162-chatgpt-image-sep-10-2026-07-00-24-pm.webp",
+      "description": "A premium branded space where guests can explore and select from a thoughtfully curated collection of gifts. Transforms traditional event gifting into a personalized, interactive experience that creates stronger brand connections."
+    },
+    {
+      "id": "6aa29484fbf21b96eb1e7025",
+      "name": "Gift Redemption Station",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039738208-chatgpt-image-sep-10-2026-03-06-16-pm.webp",
+      "description": "A branded collection point where guests can quickly redeem and receive curated gifts using event passes, QR codes or digital credentials. Creates a seamless, organized gifting experience while turning the final handover into a memorable brand interaction."
+    },
+    {
+      "id": "6aa2d2d9af49c4fefa098399",
+      "name": "Limited-Edition Drop",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055739252-chatgpt-image-sep-10-2026-07-41-07-pm.webp",
+      "description": "An exclusive gifting experience featuring rare, thoughtfully designed pieces produced in limited quantities for selected guests. Combines premium craftsmanship, personalization and distinctive packaging to create gifts that feel collectible and memorable."
+    },
+    {
+      "id": "6aa293aab7625c49f562e38b",
+      "name": "NFC Experience Kiosk",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039524490-chatgpt-image-sep-10-2026-02-57-47-pm.webp",
+      "description": "An interactive touchpoint where guests tap their phone to instantly access product information, event content, offers or digital experiences. Creates a seamless connection between the physical event and the brand’s digital world."
+    },
+    {
+      "id": "6aa2d04fa850decc85439bac",
+      "name": "Personalization Lounge",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055051018-chatgpt-image-sep-10-2026-07-06-53-pm.webp",
+      "description": "A premium interactive space where guests can transform curated gifts through live engraving, monogramming and custom detailing. Turns personalization into part of the event experience, creating meaningful gifts and stronger brand connections."
+    },
+    {
+      "id": "6aa294f8b7625c49f562e38c",
+      "name": "Photo + Gifting Station",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039860535-chatgpt-image-sep-10-2026-03-11-34-pm.webp",
+      "description": "An experiential activation combining a branded photo moment with a curated gift collection point for event guests. Encourages engagement, social sharing and memorable brand interaction while guests leave with something tangible."
+    },
+    {
+      "id": "6aa29529b7625c49f562e38d",
+      "name": "Premium Welcome & Registration Counter",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039910540-chatgpt-image-sep-10-2026-03-14-45-pm.webp",
+      "description": "A sophisticated arrival point designed to streamline guest check-in while creating a polished first impression of the event. Combines registration, VIP assistance and curated welcome gifting within one premium branded experience."
+    },
+    {
+      "id": "6aa29447fbf21b96eb1e7024",
+      "name": "Product Sampling Counter",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789039676951-chatgpt-image-sep-10-2026-03-00-07-pm.webp",
+      "description": "A branded activation space where guests can discover, try and experience products firsthand in an engaging environment. Designed to turn product sampling into a memorable interaction that encourages discovery and brand connection."
+    },
+    {
+      "id": "6aa2d1a9a850decc85439bad",
+      "name": "Travel Essential Bar",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055398033-chatgpt-image-sep-10-2026-07-17-51-pm.webp",
+      "description": "A curated event experience where guests can discover practical, premium travel accessories tailored for life on the move. Combines product selection, personalization and gifting to create a useful takeaway that keeps the brand connected beyond the event."
+    },
+    {
+      "id": "6aa2690e58a2409851eaa4a6",
+      "name": "Walnut Phone Deck",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028618803-chatgpt-image-sep-10-2026-11-51-51-am.webp",
+      "description": "A premium walnut desk dock designed to neatly organize your phone, smartwatch and everyday accessories in one elegant space."
+    },
+    {
+      "id": "6aa2d07caf49c4fefa098397",
+      "name": "Pick & Pack Station",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055098666-chatgpt-image-sep-10-2026-07-09-56-pm.webp",
+      "description": "An interactive gifting experience where guests select their preferred items and have them beautifully packed on the spot. Combines choice, customization and premium packaging to create a more personal and memorable event takeaway."
+    },
+    {
+      "id": "6aa2d2ada850decc85439baf",
+      "name": "Sustainable Gift Market",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789055654334-chatgpt-image-sep-10-2026-07-24-50-pm.webp",
+      "description": "A curated gifting experience featuring eco-conscious products, responsible materials and reusable essentials designed for modern lifestyles. Combines sustainability, personalization and thoughtful design to help brands create meaningful gifts with lasting impact."
+    },
+    {
+      "id": "6aa2667b58a2409851eaa49e",
+      "name": "Cable Organizer",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028223570-chatgpt-image-sep-10-2026-12-32-19-am.webp",
+      "description": "A sleek cable organizer that keeps charging cables neatly secured, tangle-free and easy to carry. A practical, reusable exhibition giveaway that keeps your brand visible in everyday work and travel."
+    },
+    {
+      "id": "6aa288095144f2bd92be0b6f",
+      "name": "Event Welcome Kits",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789036548088-chatgpt-image-sep-10-2026-02-23-23-pm.webp",
+      "description": "Insulated Water Bottle A premium reusable bottle designed to keep beverages hot or cold for hours while complementing an active, professional lifestyle."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769c8",
+      "name": "Everyday Drinkware Set",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788862768696-12.webp",
+      "description": "A coordinated mug, tumbler and bottle edit in matte black, stone and gold — ready for daily branding."
+    },
+    {
+      "id": "6aa013ec594374d12f7ed56f",
+      "name": "Executive Portfolio",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788875753172-07.webp",
+      "description": "A refined executive gift set combining a premium leather organizer, pen, USB drive and card holder in a tailored presentation box. Designed for corporate gifting, it blends everyday functionality with sophisticated, lasting brand presence"
+    },
+    {
+      "id": "6aa267f558a2409851eaa4a0",
+      "name": "Foldable Phone Stand",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028337967-chatgpt-image-sep-10-2026-12-40-23-am.webp",
+      "description": "A sleek foldable phone stand designed for hands-free viewing, video calls and everyday desk use. Compact, adjustable and easy to carry, with custom branding for a practical exhibition giveaway."
+    },
+    {
+      "id": "6aa2682558a2409851eaa4a1",
+      "name": "Luggage Tag",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028386339-chatgpt-image-sep-10-2026-12-44-53-am.webp",
+      "description": "A premium luggage tag designed to keep travel details secure while adding a refined branded touch. Durable, practical and customizable with your logo—ideal for corporate travel gifts, events and exhibitions."
+    },
+    {
+      "id": "6aa2693958a2409851eaa4a7",
+      "name": "Luxury Desk Organizer",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028662283-chatgpt-image-sep-10-2026-11-40-33-am.webp",
+      "description": "A sophisticated desk organizer crafted to keep phones, stationery, cards and everyday essentials beautifully arranged."
+    },
+    {
+      "id": "6aa267bf58a2409851eaa49f",
+      "name": "Magnetic Bookmark",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028285350-chatgpt-image-sep-10-2026-12-38-34-am.webp",
+      "description": "A sleek magnetic bookmark designed to securely mark pages without damaging them. Compact, reusable and customizable with your logo, ideal for exhibitions, conferences and corporate giveaways."
+    },
+    {
+      "id": "6aa2687958a2409851eaa4a3",
+      "name": "Multi-Cable Charging Kit",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028469694-chatgpt-image-sep-10-2026-11-33-04-am.webp",
+      "description": "A compact all-in-one charging solution with multiple connectors for everyday devices. Designed for travel, work and events, keeping essential charging connections organized in one portable kit."
+    },
+    {
+      "id": "6aa265c27f44757b317d835d",
+      "name": "NFC Smart Card",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789027773756-chatgpt-image-sep-10-2026-12-24-16-am.webp",
+      "description": "A sleek NFC Smart Card that instantly connects guests to your digital content, contact details, offers, or brand experience with a simple tap."
+    },
+    {
+      "id": "6aa266cc7f44757b317d835e",
+      "name": "Phone Grip/Stand",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028027810-chatgpt-image-sep-10-2026-12-34-45-am.webp",
+      "description": "A compact phone grip and stand that provides a secure hold while making hands-free viewing effortless. A practical everyday giveaway that keeps your brand visible every time the phone is used."
+    },
+    {
+      "id": "6aa268bb58a2409851eaa4a4",
+      "name": "Premium Tech Organizer",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028537643-chatgpt-image-sep-10-2026-11-34-34-am.webp",
+      "description": "A sleek travel-ready organizer designed to keep cables, chargers, power banks and everyday tech accessories neatly arranged."
+    },
+    {
+      "id": "6aa2685358a2409851eaa4a2",
+      "name": "Slim Power Bank",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028431068-chatgpt-image-sep-10-2026-11-27-59-am.webp",
+      "description": "A slim, lightweight power bank designed to keep devices charged throughout busy days, travel and events."
+    },
+    {
+      "id": "6aa2670c7f44757b317d835f",
+      "name": "Sustainable Cable Wrap",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789028187325-chatgpt-image-sep-10-2026-12-36-45-am.webp",
+      "description": "A sustainable cable wrap made from recycled felt, designed to keep charging cables neat, secure and tangle-free."
+    },
+    {
+      "id": "6aa26aa6ac391b5d4762028a",
+      "name": "VIP/Speaker Gifts",
+      "category": "events-activations",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789029021224-chatgpt-image-sep-10-2026-12-03-45-pm.webp",
+      "description": "Executive Notebook & Pen Set A refined notebook and premium writing pen set designed for meetings, ideas and everyday professional use."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769c9",
+      "name": "Signature Drinkware Collection",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788862882191-13.webp",
+      "description": "Ceramic mugs, insulated bottles and textured tumblers united by one material language and discreet gold branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ca",
+      "name": "Colour Drinkware Range",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788863039958-14.webp",
+      "description": "A broader palette of ceramic, steel and travel pieces for teams that need more than a single colourway."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769cb",
+      "name": "Statement Drinkware Edit",
+      "category": "drinkware",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788863121871-15.webp",
+      "description": "Faceted mugs, ribbed travel cups and geometric bottles designed to feel considered on a desk or in transit."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769cd",
+      "name": "Executive Tech Accessory Gift Box",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788855254804-06.webp",
+      "description": "Wireless charger, power bank, travel adapter, cable and USB drive presented in a wooden gift box."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ce",
+      "name": "Multi-Device Charging Desk Mat",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788855514520-08.webp",
+      "description": "A leather charging station for phone, watch, earbuds and cables — built for a modern executive desk."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769cf",
+      "name": "Leather Cable Organizer Set",
+      "category": "tech-electronics",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788855606849-09.webp",
+      "description": "A fold-out leather wrap with matching cable ties for a quieter, more considered tech kit."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d0",
+      "name": "Walnut Tech Valet Organizer",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866404748-06.webp",
+      "description": "A walnut dock for phone, watches, wallet, keys and everyday carry — ordered for the working day."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d1",
+      "name": "Marble and Brass Desk Organizer",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866490185-07.webp",
+      "description": "Pen cup, phone stand, card holder and trays in black marble and brass for a permanent desk presence."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d2",
+      "name": "Walnut Everyday Carry Dock",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866565555-08.webp",
+      "description": "A compact wooden stand for phone, watch, glasses, wallet and keys with discreet branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d3",
+      "name": "Olive Notebook and Pen Set",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866662947-09.webp",
+      "description": "A restrained olive journal and gold-trimmed pen, presented in a fitted gift box."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d4",
+      "name": "Leather Executive Desk Set",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866770770-10.webp",
+      "description": "Blotter, trays, pen cup, phone stand and coasters in burgundy leather with gold hardware."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d5",
+      "name": "Executive Wood Desk Organizer Set",
+      "category": "office-essentials",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788866813572-12.webp",
+      "description": "A modular walnut desk suite with trays, pen cup, phone stand and document dividers in one coordinated set."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d7",
+      "name": "Gold Embossed Staff Card",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788940334825-02.webp",
+      "description": "A matte staff card with embossed gold lettering for front-of-house and event teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d8",
+      "name": "Vertical Staff Card Set",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788940410495-03.webp",
+      "description": "Bold vertical staff cards on black lanyards for conferences, retail and activations."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769d9",
+      "name": "Green LED Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941072879-chatgpt-image-sep-9-2026-12-04-04-pm.webp",
+      "description": "An illuminated acrylic staff badge with green edge lighting and matching lanyard."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769da",
+      "name": "Blue LED Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941412094-chatgpt-image-sep-9-2026-12-09-24-pm.webp",
+      "description": "A glowing blue acrylic badge designed for evening events and low-light environments."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769db",
+      "name": "Pink LED Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941465948-chatgpt-image-sep-9-2026-12-10-53-pm.webp",
+      "description": "A vibrant pink illuminated badge for campaigns that need stronger visual presence."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769dc",
+      "name": "Green Acrylic Keychain Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941519680-chatgpt-image-sep-9-2026-12-11-43-pm.webp",
+      "description": "A compact green acrylic keychain badge with gold crest for event staff and volunteers."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769dd",
+      "name": "Blue Lanyard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941623354-chatgpt-image-sep-9-2026-12-13-15-pm.webp",
+      "description": "A portrait staff badge on a blue woven lanyard for retail and hospitality teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769de",
+      "name": "Green Keychain Staff Tag",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941674186-chatgpt-image-sep-9-2026-12-14-22-pm.webp",
+      "description": "A green acrylic key tag with staff branding for compact identification on the go."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769df",
+      "name": "Green Standing Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941716432-chatgpt-image-sep-9-2026-12-15-04-pm.webp",
+      "description": "A freestanding green acrylic badge for registration desks and check-in counters."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e0",
+      "name": "Blue Keyboard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941780917-chatgpt-image-sep-9-2026-12-16-09-pm.webp",
+      "description": "A blue acrylic desk badge with keyboard motif for tech events and office teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e1",
+      "name": "Pink Standing Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941839815-chatgpt-image-sep-9-2026-12-17-07-pm.webp",
+      "description": "A freestanding pink acrylic badge for campaigns and activations with bold colour."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e2",
+      "name": "Stone Lanyard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788941983511-chatgpt-image-sep-9-2026-12-19-32-pm.webp",
+      "description": "A stone-textured staff badge on a neutral lanyard for premium hospitality environments."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e3",
+      "name": "Marble QR Staff Badges",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788942078563-chatgpt-image-sep-9-2026-12-21-02-pm.webp",
+      "description": "Marble-finish staff badges with integrated QR codes for contactless check-in."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e4",
+      "name": "Cord Lanyard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788942153777-chatgpt-image-sep-9-2026-12-22-19-pm.webp",
+      "description": "A staff badge on a braided cord lanyard for outdoor events and field teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e5",
+      "name": "Black Lanyard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788942255094-chatgpt-image-sep-9-2026-12-24-01-pm.webp",
+      "description": "A classic black lanyard and portrait badge for corporate conferences and trade shows."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e6",
+      "name": "Photo Lanyard Staff Badge",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788942355744-chatgpt-image-sep-9-2026-12-25-44-pm.webp",
+      "description": "A photo-format staff badge with custom portrait panel and woven lanyard."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e7",
+      "name": "Pattern Lanyard Badge Set",
+      "category": "staff-id",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788942429263-chatgpt-image-sep-9-2026-12-26-56-pm.webp",
+      "description": "A coordinated set of patterned lanyards and staff badges for large event teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e8",
+      "name": "Bottle Opener Keychain Duo",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788943437624-chatgpt-image-sep-9-2026-12-43-47-pm.webp",
+      "description": "Matte black and brushed copper bottle-opener keychains with gold crest branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769e9",
+      "name": "Teardrop Metal Keychain",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788943500924-chatgpt-image-sep-9-2026-12-44-29-pm.webp",
+      "description": "A polished teardrop key tag with oval brand panel for everyday carry."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ea",
+      "name": "Leather Round Key Tags",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788943563047-chatgpt-image-sep-9-2026-12-45-36-pm.webp",
+      "description": "Pebbled leather key tags in tan and brown with embossed brand marks."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769eb",
+      "name": "QR Acrylic Key",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788943664584-chatgpt-image-sep-9-2026-12-47-33-pm.webp",
+      "description": "A clear acrylic key shape with integrated QR code and brand engraving."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ec",
+      "name": "Jersey Key Tags",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788943773147-chatgpt-image-sep-9-2026-12-49-10-pm.webp",
+      "description": "Acrylic jersey-shaped key tags with numbered fronts for sports and event merchandise."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ee",
+      "name": "QR Pillar Keychain Set",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944169231-chatgpt-image-sep-9-2026-12-55-53-pm.webp",
+      "description": "Matte black, white and gold pillar keychains with integrated QR codes and script branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f0",
+      "name": "Leather Strip Keychain Range",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944141402-chatgpt-image-sep-9-2026-12-40-25-pm.webp",
+      "description": "Slim leather strip keychains in green, tan, burgundy, navy and black with gold embossing."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f1",
+      "name": "Leather Loop Grip Keychains",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944309735-chatgpt-image-sep-9-2026-12-58-19-pm.webp",
+      "description": "Tan leather loop keychains that double as phone grips with silver lobster clasps."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f2",
+      "name": "Leather Pillar Keychain Set",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944360704-chatgpt-image-sep-9-2026-12-59-09-pm.webp",
+      "description": "Vertical leather pillar keychains with gold metal caps and embossed brand script."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f3",
+      "name": "Circular Logo Leather Keychains",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944466406-chatgpt-image-sep-9-2026-01-00-07-pm.webp",
+      "description": "Round leather key tags with house, diamond and building icon marks in tan and black."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f4",
+      "name": "Clear Cube Acrylic Keychains",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944577685-chatgpt-image-sep-9-2026-01-02-43-pm.webp",
+      "description": "Transparent acrylic bar keychains with cube logo engraving and silver chain hardware."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f5",
+      "name": "QR Bar Acrylic Keychains",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944818246-chatgpt-image-sep-9-2026-01-06-42-pm.webp",
+      "description": "Clear acrylic pillar keychains with large QR codes and gold script branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f6",
+      "name": "Signal & Cube Acrylic Keychains",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788944866712-chatgpt-image-sep-9-2026-01-07-29-pm.webp",
+      "description": "Acrylic bar keychains with wireless signal and cube icon engravings on silver rings."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769f8",
+      "name": "Gradient QR ID Tags",
+      "category": "keychains",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788945065672-chatgpt-image-sep-9-2026-01-10-30-pm.webp",
+      "description": "Blue-to-pink gradient ID tags with QR codes, lanyards and matching digital branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769fa",
+      "name": "Executive Portfolio Gift Set",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788874297495-08.webp",
+      "description": "Notebook, pen, USB drive and card holder presented as one leadership welcome or client kit."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769fc",
+      "name": "Marble Executive Valet Collection",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788875078937-09.webp",
+      "description": "Modular black-marble trays, phone stand, watch stand and card holder for a senior desk."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769fd",
+      "name": "Walnut Charging Dock",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788875371497-10.webp",
+      "description": "A walnut valet that charges the phone while holding watch, wallet, keys and writing instrument."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769fe",
+      "name": "Architectural Phone Charging Dock",
+      "category": "executive-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788875586612-11.webp",
+      "description": "A stone and marble charging sculpture inspired by architecture — designed as a desk object, not a gadget."
+    },
+    {
+      "id": "6a924ceb9afa984d6e8769ff",
+      "name": "Botanical Home Ritual Box",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788880232130-08.webp",
+      "description": "Ceramic mug, wooden spoon, candle and linen — a quieter home gift made from natural materials."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a00",
+      "name": "Spa Wellness Kit",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788880364669-09.webp",
+      "description": "Bath salts, handmade soap, wooden dish and towel for a considered self-care moment."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a01",
+      "name": "Sustainable Home Grow Kit",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788880459072-10.webp",
+      "description": "Carafe, tumblers, ceramic mug, linen and a basil grow kit designed to be used, not discarded."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a02",
+      "name": "Ethical Coffee Ritual Set",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788880610352-11.webp",
+      "description": "Reusable tumbler, locally roasted coffee, pour-over filter, cork coaster and scoop."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a03",
+      "name": "Organic Cotton Travel Kit",
+      "category": "eco-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788892242890-chatgpt-image-sep-8-2026-10-30-15-pm.webp",
+      "description": "Drawstring bag, sleep mask and pouch in 100% organic cotton with responsible packaging."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a05",
+      "name": "Premium Executive Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788853397881-apparel-03.webp",
+      "description": "Elevated suits, shirts and outerwear designed for leadership and client-facing teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a06",
+      "name": "Creative Modern Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788853480969-04.webp",
+      "description": "Contemporary cuts and softer silhouettes for studios, agencies and modern workplaces."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a07",
+      "name": "Natural Earth Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788853658492-05.webp",
+      "description": "Earth-toned apparel in natural textures for brands with a quieter, organic presence."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a08",
+      "name": "Performance Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788853834081-06.webp",
+      "description": "Technical polos, softshells and active layers built for movement and long shifts."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a09",
+      "name": "Medical Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788853939688-07.webp",
+      "description": "Scrubs, lab coats and clinical layers tailored for healthcare environments."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a0b",
+      "name": "Retail Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788854087905-09.webp",
+      "description": "Floor-ready shirts, aprons and outerwear for branded retail teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a0c",
+      "name": "Industrial Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788854179502-10.webp",
+      "description": "Durable workwear and site-ready layers for industrial and operations teams."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a0d",
+      "name": "Event & Promo Collection",
+      "category": "apparel-uniforms",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788854251629-11.webp",
+      "description": "High-visibility branded tees, polos and outerwear for events and activations."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a19",
+      "name": "Recognition Trophy Collection",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952690923-chatgpt-image-sep-9-2026-02-52-40-pm.webp",
+      "description": "Crystal, wood, glass and metal trophies for leadership, partnership, performance and loyalty."
+    },
+    {
+      "id": "6a94a9a37d89ae969fc1b4bc",
+      "name": "Cross Back Canvas Apron",
+      "category": "aprons",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788127781157-cross-back.webp",
+      "description": "A durable canvas apron featuring comfortable cross-back straps, leather-look accents, brass-tone hardware and functional utility pockets. Designed for hospitality, cafés, workshops and events, with customizable branding for a polished professional finish."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a1a",
+      "name": "Dedication Milestone Sculpture",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952878404-chatgpt-image-sep-9-2026-03-21-04-pm.webp",
+      "description": "A stacked marble, wood and brass piece that turns years of contribution into a physical timeline."
+    },
+    {
+      "id": "6a94ab3e7d89ae969fc1b4bd",
+      "name": "Premium Cotton Bib Apron",
+      "category": "aprons",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788128018658-cotton-bib.webp",
+      "description": "A premium cotton bib apron featuring an adjustable neck strap, functional front pocket and secure waist ties. Comfortable, practical and customizable, it’s ideal for hospitality, cafés, retail teams and brand activations."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a1b",
+      "name": "Leadership Beacon Award",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788952847795-chatgpt-image-sep-9-2026-03-20-35-pm.webp",
+      "description": "An illuminated crystal pillar on marble made for senior recognition and lasting presence."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a1c",
+      "name": "Light and Shadow Award",
+      "category": "awards-recognition",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788953005297-chatgpt-image-sep-9-2026-03-23-08-pm.webp",
+      "description": "A cut-brass plaque that projects the milestone in light recognition as an object and a moment."
+    },
+    {
+      "id": "6a94a72e7d89ae969fc1b4ba",
+      "name": "Heavy Canvas Apron",
+      "category": "aprons",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788191443944-apron.webp",
+      "description": "A premium black denim apron featuring leather-look straps, brass-tone hardware, adjustable waist ties and functional pockets. Designed for hospitality, events and brand activations, with customizable branding for a polished professional look."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a1e",
+      "name": "Exploding Fragrance Gift Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789122956956-chatgpt-image-sep-11-2026-02-35-24-pm.webp",
+      "description": "Angled opening panels and a gold backdrop that turn a fragrance bottle into a staged experience."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a21",
+      "name": "Cylinder Reveal Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789123738041-chatgpt-image-sep-11-2026-02-48-44-pm.webp",
+      "description": "Rotating cylindrical layers gradually expose the product, turning unboxing into a moment of wonder."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a22",
+      "name": "Elevator Reveal Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789123638514-chatgpt-image-sep-11-2026-02-45-46-pm.webp",
+      "description": "Opening the lid mechanically raises the product from inside the box on a lit platform."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a23",
+      "name": "Fountain Pen Gift Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789123919563-chatgpt-image-sep-11-2026-02-51-39-pm.webp",
+      "description": "A matte black hinged box with custom foam inserts for pen, cap and brand card."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a24",
+      "name": "Red Exploding Gift Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789124277493-chatgpt-image-sep-11-2026-02-56-53-pm.webp",
+      "description": "A folding presentation box with side wings that open into a dramatic branded reveal."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a26",
+      "name": "Navy Marble Compartment Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789124354875-chatgpt-image-sep-11-2026-02-59-01-pm.webp",
+      "description": "A velvet-lined box with marble panels and a grid of individual product compartments."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a27",
+      "name": "Geometric Gemstone Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789124543853-chatgpt-image-sep-11-2026-03-01-38-pm.webp",
+      "description": "A faceted cream presentation case with black interior and acrylic product mount."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a28",
+      "name": "Wooden Bottle Presentation Box",
+      "category": "packaging-solutions",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789124595184-chatgpt-image-sep-11-2026-03-03-01-pm.webp",
+      "description": "A light wood box with angled panels designed to present a bottle as a ceremonial object."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a2a",
+      "name": "Fluted Executive Pen Set",
+      "category": "luxury-writing",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788982217689-chatgpt-image-sep-9-2026-11-30-02-pm.webp",
+      "description": "A ribbed black writing instrument with silver trim, presented in a fitted cream-lined box."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a2c",
+      "name": "Premium Writing Collection",
+      "category": "luxury-writing",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788982399871-chatgpt-image-sep-9-2026-11-33-07-pm.webp",
+      "description": "Single and duo pen sets with branded ribbon and seal for executive and client gifting."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a2d",
+      "name": "Marble Bakhoor Burner Set",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788983936528-chatgpt-image-sep-9-2026-11-58-35-pm.webp",
+      "description": "An architectural burner on marble with bakhoor, tongs and jar — hospitality as a collectible."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a2e",
+      "name": "Luxury Watch Winder",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788983996011-chatgpt-image-sep-9-2026-11-59-40-pm.webp",
+      "description": "A wood and leather single winder with gold details, LED interior and presentation packaging."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a2f",
+      "name": "Stone Commemorative Disc",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788984880568-chatgpt-image-sep-10-2026-12-09-59-am.webp",
+      "description": "A veined stone disc on walnut — a quiet desk object for partnership or milestone gifting."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a30",
+      "name": "Leather Backgammon Set",
+      "category": "luxury-gifts",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788984895495-chatgpt-image-sep-10-2026-12-14-23-am.webp",
+      "description": "A briefcase-style set in pebbled leather, wood, brass and inlaid points for VIP leisure gifting."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a3d",
+      "name": "Pocket Power Bank",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351070168-chatgpt-image-sep-14-2026-07-08-12-am.webp",
+      "description": "A compact 10,000mAh charger with leather finish, dual ports and travel-ready presentation."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a3e",
+      "name": "Packable Travel Tote",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351084014-chatgpt-image-sep-14-2026-07-11-19-am.webp",
+      "description": "A black nylon tote that folds into its own pouch — useful between meetings, hotels and flights."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a3f",
+      "name": "Memory Foam Travel Pillow",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351096604-chatgpt-image-sep-14-2026-07-15-38-am.webp",
+      "description": "A contoured neck pillow with honeycomb side panel and a branded drawstring pouch."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a40",
+      "name": "Executive Luggage Tags",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351110171-chatgpt-image-sep-14-2026-07-15-44-am.webp",
+      "description": "Pebbled leather tags with gold hardware and a window for name, address and contact details."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a42",
+      "name": "Insulated Adventure Bottle",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351167920-chatgpt-image-sep-14-2026-07-29-18-am.webp",
+      "description": "A matte black bottle with interchangeable lids for everyday carry and active travel."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a44",
+      "name": "Business Travel Backpack",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351191154-chatgpt-image-sep-14-2026-07-26-47-am.webp",
+      "description": "A 15.6\" laptop backpack with USB port, luggage strap, water-resistant finish and shoe compartment."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a45",
+      "name": "In-Flight Comfort Kit",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351275915-whatsapp-image-2026-09-11-at-20-02-42.webp",
+      "description": "Neck pillow, eye mask, earplugs and pouch — a complete rest kit for long-haul travel."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a47",
+      "name": "Foldable 3-in-1 Wireless Charger",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351294784-whatsapp-image-2026-09-11-at-20-05-23.webp",
+      "description": "A leather travel charger for phone, watch and earbuds that folds flat like a wallet."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a48",
+      "name": "Leather Travel Document Organizer",
+      "category": "travel-collection",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1789351304986-whatsapp-image-2026-09-11-at-20-07-48.webp",
+      "description": "A zip-around wallet for passports, cards, notes and a pen — built for airport and hotel desks."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a4a",
+      "name": "Premium Yoga Mat Collection",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893096304-chatgpt-image-sep-8-2026-10-44-41-pm.webp",
+      "description": "A three-colour yoga mat edit in white, stone and black for studios, hotels and corporate wellbeing."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a4c",
+      "name": "Olive Wellness Travel Set",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893458791-chatgpt-image-sep-8-2026-10-50-47-pm.webp",
+      "description": "Bottle, bag, towel, cap and sunglasses brought together as one olive-toned active lifestyle kit."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a4d",
+      "name": "Pink Gym Essentials Set",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893583559-chatgpt-image-sep-8-2026-10-52-52-pm.webp",
+      "description": "A matching duffle, bottle and towel trio in soft pink for fitness clubs, events and team gifting."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a4e",
+      "name": "Zip Pocket Gym Towel",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893645288-chatgpt-image-sep-8-2026-10-53-41-pm.webp",
+      "description": "Microfiber towels with a zippered pocket for phone and keys — practical for gym, travel and sport."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a4f",
+      "name": "Performance Tennis Visor",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893689401-chatgpt-image-sep-8-2026-10-54-37-pm.webp",
+      "description": "A breathable white visor with navy piping and adjustable back strap for outdoor sport and events."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a50",
+      "name": "Athletic Sun Visor",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893744683-chatgpt-image-sep-8-2026-10-55-24-pm.webp",
+      "description": "A clean black performance visor with bold white branding for running, golf and outdoor activations."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a51",
+      "name": "Colour Visor Collection",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788894056471-chatgpt-image-sep-8-2026-10-59-48-pm.webp",
+      "description": "Four visor colourways in red, grey, blue and black — ready for team, event or retail branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a52",
+      "name": "Athletic Headband Collection",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788893971077-chatgpt-image-sep-8-2026-10-59-05-pm.webp",
+      "description": "Six wide sweatband colourways designed for sport, fitness events and active brand campaigns."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a53",
+      "name": "Ribbed Sweatband Set",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788894261586-chatgpt-image-sep-8-2026-11-03-48-pm.webp",
+      "description": "Three ribbed athletic headbands in black, grey and green with consistent front branding."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a54",
+      "name": "Tie-Back Headband Trio",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788894408501-chatgpt-image-sep-8-2026-11-06-06-pm.webp",
+      "description": "Tie-back headbands in black, charcoal and white for yoga, running and studio environments."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a55",
+      "name": "Sleep & Sport Headband Set",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788894531599-chatgpt-image-sep-8-2026-11-07-45-pm.webp",
+      "description": "Breathable headbands in black, white and lavender with an adjustable back strap."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a56",
+      "name": "Resistance Band Set",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788894870477-chatgpt-image-sep-8-2026-11-11-17-pm.webp",
+      "description": "Five labelled resistance bands from X-Light to X-Heavy for home, office and travel fitness kits."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a57",
+      "name": "Executive Gym Kit",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788895037283-chatgpt-image-sep-8-2026-11-17-03-pm.webp",
+      "description": "A complete black gym edit with bag, bottles, towel, rope, straps and accessories in one presentation."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a58",
+      "name": "Compression Gloves",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788895274003-chatgpt-image-sep-8-2026-11-21-00-pm.webp",
+      "description": "Fingerless compression gloves in black and white for recovery, yoga and everyday wellbeing."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a59",
+      "name": "Leather Jump Rope",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788895572009-chatgpt-image-sep-8-2026-11-23-29-pm.webp",
+      "description": "A premium jump rope with wooden handles and a leather cord — elevated fitness for desk and travel."
+    },
+    {
+      "id": "6a924ceb9afa984d6e876a5a",
+      "name": "Lifting Grip Pads",
+      "category": "health-wellness",
+      "image": "https://7kepc9darkwjsubh.public.blob.vercel-storage.com/uploads/1788895592986-chatgpt-image-sep-8-2026-11-26-21-pm.webp",
+      "description": "Suede palm protectors in olive, black and tan for gym, CrossFit and strength training programmes."
     }
   ]
 }
