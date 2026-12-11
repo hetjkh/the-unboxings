@@ -131,8 +131,10 @@ h1 em{display:block;font-size:61pt;line-height:1.04;color:#d4b48a}
 .events .supporting .product h3{font-size:10.5pt}
 /* —— Material section covers (full-bleed, like main cover) —— */
 .material-cover{padding:0;position:relative;overflow:hidden;background:#0c0c0c;color:#f7f2ea}
-.material-cover-photo{position:absolute;inset:0}
+.material-cover-photo{position:absolute;inset:0;background:#0c0c0c}
 .material-cover-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.material-cover.contain-photo .material-cover-photo img{object-fit:contain;object-position:center}
+.material-cover.fill-photo .material-cover-photo img{object-fit:cover;object-position:center}
 .material-cover-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:14mm 14mm 11mm;background:linear-gradient(180deg,rgba(8,8,8,.58) 0%,rgba(8,8,8,.12) 22%,rgba(8,8,8,.05) 42%,rgba(8,8,8,.35) 68%,rgba(8,8,8,.88) 100%)}
 .material-cover-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
 .material-cover-top .logo{width:52mm;height:8mm;flex-shrink:0;object-fit:contain;filter:brightness(0) invert(1)}

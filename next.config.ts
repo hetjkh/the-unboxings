@@ -71,6 +71,7 @@ const nextConfig: NextConfig = {
       { source: "/women", destination: "/products", permanent: true },
       { source: "/handbags", destination: "/products", permanent: true },
       { source: "/gifts/graduation", destination: "/products", permanent: true },
+      { source: "/product-catalogue", destination: "/catalogue", permanent: true },
     ];
   },
 };

@@ -7,7 +7,7 @@ import { blobImage } from './catalogue-source.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const snapshot = JSON.parse(await fs.readFile(path.join(root, 'data/catalogue-products.json'), 'utf8'));
 const site = 'https://theunboxing.ae';
-const TOTAL_PAGES = 21;
+const TOTAL_PAGES = 28;
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const products = new Map(snapshot.products.map((p) => [p.name.toLowerCase(), p]));
 const images = new Map();
@@ -60,7 +60,7 @@ const pageLabels = [];
 function page(number, label, body, className = '', runningLabel = 'The selected collections') {
   pageLabels.push(label);
   const folio = `${String(number).padStart(2, '0')} / ${String(TOTAL_PAGES).padStart(2, '0')}`;
-  if (className === 'cover' || className === 'material-cover' || className === 'mat-immersive' || className === 'mat-crystal' || className === 'mat-crystal-gallery') {
+  if (className === 'cover' || className.startsWith('material-cover') || className === 'mat-immersive' || className === 'mat-crystal' || className === 'mat-crystal-gallery') {
     pages.push(`<div class="page-shell"><section class="sheet ${className}" id="page-${number}" aria-label="Page ${number}: ${escape(label)}">${body}</section></div>`);
     return;
   }
@@ -68,6 +68,25 @@ function page(number, label, body, className = '', runningLabel = 'The selected 
 }
 function heading(kicker, title, description = '') {
   return `<header class="page-heading"><span class="kicker">${escape(kicker)}</span><h2>${title}</h2>${description ? `<p>${escape(description)}</p>` : ''}</header>`;
+}
+async function sectionCover(number, label, productName, kicker, title, blurb, captionTitle, caption, { fill = false } = {}) {
+  const record = product(productName);
+  const src = await imageFor(record);
+  page(number, label, `
+  <div class="material-cover-photo"><img src="${src}" data-source="${escape(record.image)}" alt="${escape(record.name)}" decoding="sync"></div>
+  <div class="material-cover-content">
+    <div class="material-cover-top">${logo}<span>Selected collections / Live edition</span></div>
+    <div class="material-cover-center">
+      <span class="kicker">${escape(kicker)}</span>
+      <h2>${title}</h2>
+      <p>${escape(blurb)}</p>
+    </div>
+    <div class="material-cover-foot">
+      <p><b>${escape(captionTitle)}</b>${escape(caption)}</p>
+      <span>${String(number).padStart(2, '0')} / ${String(TOTAL_PAGES).padStart(2, '0')}</span>
+    </div>
+  </div>
+`, fill ? 'material-cover fill-photo' : 'material-cover contain-photo');
 }
 
 page(1, 'The art of giving', `
@@ -91,76 +110,133 @@ page(2, 'Events & experiences', `
   </div>
 `, 'events');
 
-page(3, 'Executive gifts & writing', `
-  ${heading('02 / Executive gifts & luxury writing', 'For the people<br><em>who move you forward.</em>')}
+await sectionCover(
+  3, 'Executive', 'The Architectural Chess Set',
+  '02 / Executive gifts', 'Strategy,<br><em>given form.</em>',
+  'Objects for the people who move decisions forward — desk pieces and sets that carry presence into every meeting.',
+  'Architectural Chess Set', 'Marble and brushed brass — a statement for the room where decisions linger.',
+  { fill: true }
+);
+
+page(4, 'Executive gifts & writing', `
+  ${heading('03 / Executive gifts & luxury writing', 'For the people<br><em>who move you forward.</em>')}
   <div class="composition spotlight">
-    ${await item('The Boardroom Box', 'A notebook, signature pen, card holder and presentation accessories, brought together for the room where decisions happen.', '03.01', 'feature')}
-    <div class="supporting">${await item('Fountain Pen and Ink Presentation', 'A fountain pen, ink and plaque in a gatefold box. Writing, made ceremonial.', '03.02')}${await item('Leather Journal Gift Set', 'A taupe leather journal, matching pen and gold tassel. Quietly considered.', '03.03')}</div>
+    ${await item('The Boardroom Box', 'A notebook, signature pen, card holder and presentation accessories, brought together for the room where decisions happen.', '04.01', 'feature')}
+    <div class="supporting">${await item('Fountain Pen and Ink Presentation', 'A fountain pen, ink and plaque in a gatefold box. Writing, made ceremonial.', '04.02')}${await item('Leather Journal Gift Set', 'A taupe leather journal, matching pen and gold tassel. Quietly considered.', '04.03')}</div>
   </div>
 `);
 
-page(4, 'Tech & office essentials', `
-  ${heading('03 / Tech & office essentials', 'A better way<br><em>to work.</em>', 'Useful technology. Considered desk objects. A place for every idea.')}
+page(5, 'Luxury desk objects', `
+  ${heading('04 / Luxury gifts', 'Objects that<br><em>hold the room.</em>', 'Sculptural pieces for the desk, the lounge and the moments that deserve permanence.')}
   <div class="composition gallery"><div class="gallery-products">
-    ${await item('Wireless Charging Valet Tray', 'Leather organization meets wireless charging for a phone, watch and everyday essentials.', '04.01')}
-    ${await item('The Focus Light', 'A rechargeable desk light with touch controls and adjustable brightness.', '04.02')}
-    ${await item('The Meeting Companion', 'Notebook, magnetic pen, phone stand and card holder, together in one desk system.', '04.03')}
+    ${await item('The Architectural Chess Set', 'Oversized minimalist pieces in marble and brushed brass — a playable statement for VIP spaces.', '05.01')}
+    ${await item('The Strategy Set', 'A sculptural luxury chess set in marble and refined metal finishes.', '05.02')}
+    ${await item('The Executive Card Sculpture', 'Optical-clear acrylic and brushed brass — cards suspended in contemporary form.', '05.03')}
+  </div><div class="editorial-note"><span class="editorial-quote">Presence<br>on the desk.</span><p>Chosen from the live luxury and executive collections on theunboxing.ae.</p></div></div>
+`);
+
+page(6, 'Tech & office essentials', `
+  ${heading('05 / Tech & office essentials', 'A better way<br><em>to work.</em>', 'Useful technology. Considered desk objects. A place for every idea.')}
+  <div class="composition gallery"><div class="gallery-products">
+    ${await item('Wireless Charging Valet Tray', 'Leather organization meets wireless charging for a phone, watch and everyday essentials.', '06.01')}
+    ${await item('The Focus Light', 'A rechargeable desk light with touch controls and adjustable brightness.', '06.02')}
+    ${await item('The Meeting Companion', 'Notebook, magnetic pen, phone stand and card holder, together in one desk system.', '06.03')}
   </div><div class="editorial-note"><span class="editorial-quote">Everything<br>in its place.</span><p>Build a welcome collection around the objects your people reach for every day.</p></div></div>
 `);
 
-page(5, 'Drinkware', `
-  ${heading('04 / Drinkware', 'Good design.<br><em>On repeat.</em>', 'The everyday ritual is an opportunity to make your brand part of the day.')}
-  <div class="composition portrait">
-    ${await item('The Monolith', 'An insulated bottle with bold geometry and a matte finish. A functional object with a sculptural presence.', '05.01')}
-    <div class="portrait-side">${await item('The Nomad', 'A leather-sleeved travel flask with carrying loop and concealed tea infuser.', '05.02')}${await item('The Morning Set', 'A travel tumbler, reusable filter and selected coffee for a considered morning ritual.', '05.03')}</div>
-  </div>
-`);
-
-page(6, 'Eco & wellness', `
-  ${heading('05 / Eco collection & health and wellness', 'A thoughtful start.<br><em>A little more balance.</em>')}
+page(7, 'Connected workplace', `
+  ${heading('06 / Tech & desk', 'Clear sound.<br><em>Quiet form.</em>')}
   <div class="composition spotlight reverse">
-    ${await item('The Eco Welcome Box', 'A recycled notebook, reusable bottle, tech pouch and plantable welcome card. An onboarding collection with a considered material story.', '06.01', 'feature')}
-    <div class="supporting">${await item('Active Lifestyle Kit', 'Bottle, towel, cap, tee and accessories in an energising black-and-lime edit.', '06.02')}${await item('Branded Yoga Mat Duo', 'Rolled yoga mats in forest green and charcoal, with discreet branding.', '06.03')}</div>
+    ${await item('Conference Speakerphone', 'A compact executive speakerphone for clear hybrid meetings — premium sound with a desk-ready finish.', '07.01', 'feature')}
+    <div class="supporting">${await item('Mini Bluetooth Speaker', 'Architectural aluminium and wireless sound — small in form, considered on the desk.', '07.02')}${await item('Desktop Aroma Object', 'A sculptural stone diffuser — scent, shaped by design, without heat or power.', '07.03')}</div>
   </div>
 `);
 
-page(7, 'Apparel & aprons', `
-  ${heading('06 / Apparel, uniforms & aprons', 'Your people.<br><em>Your presence.</em>', 'A shared identity, expressed in the details your team wears every day.')}
-  <div class="composition fashion">
-    ${await item('Hospitality Collection', 'Coordinated front-of-house and service uniforms for hotels, dining and guest teams.', '07.01')}
-    <div class="product"><p class="editorial-quote">Made to represent.</p>${await photo('Denim Barista Apron')}<div class="product-copy"><div class="product-meta"><span>Aprons</span><span>07.02</span></div><h3>Denim Barista Apron</h3><p>Adjustable cross-back straps, brass-tone hardware and functional pockets, with customizable branding for cafés and hospitality teams.</p><a class="product-link" href="${site}/products/aprons">Explore collection ↗</a></div></div>
-  </div>
-`);
+await sectionCover(
+  8, 'Drinkware', 'The Nomad',
+  '07 / Drinkware', 'Good design.<br><em>On repeat.</em>',
+  'Everyday vessels that keep your brand in hand — insulated forms, travel companions and morning rituals.',
+  'The Nomad', 'Leather sleeve, brass detail — travel hydration with quiet presence.',
+  { fill: true }
+);
 
-page(8, 'Staff ID & keychains', `
-  ${heading('07 / Staff ID & keychains', 'Identity is<br><em>in the details.</em>')}
-  <div class="composition portrait identity">
-    ${await item('Premium Portrait Staff Badge', 'Gold trim, a premium lanyard and considered brand detailing for the people who make the first impression.', '08.01')}
-    <div class="portrait-side">${await item('Leather Loop Keychain Set', 'Black leather loops, metal hardware and gold brand plaques.', '08.02')}${await item('Round Metal Logo Keychains', 'Brushed silver key tags with logo engraving and braided cord attachments.', '08.03')}</div>
-  </div>
-`);
-
-page(9, 'Awards & luxury gifts', `
-  ${heading('08 / Awards, recognition & luxury gifts', 'Give achievement<br><em>a form.</em>')}
-  <div class="composition spotlight">
-    ${await item('The Orbit', 'Natural wood and polished gold in sculptural balance. A recognition piece that speaks of possibility, momentum and growth.', '09.01', 'feature')}
-    <div class="supporting">${await item('The Edge-Lit Falcon', 'Engraved acrylic and concealed lighting bring an abstract falcon into focus.', '09.02')}${await item('The Architectural Bakhoor Sculpture', 'A fragrance ritual reimagined in a contemporary architectural form.', '09.03')}</div>
-  </div>
-`);
-
-page(10, 'Travel collection', `
-  ${heading('09 / Travel collection', 'Go further.<br><em>Carry your story.</em>', 'Considered companions for the next departure, arrival and everything between.')}
+page(9, 'Drinkware collection', `
+  ${heading('08 / Drinkware', 'Part of<br><em>the day.</em>', 'The everyday ritual is an opportunity to make your brand part of the day.')}
   <div class="composition portrait">
-    ${await item('Voyager Weekender Duffel', 'A leather overnight bag with trolley sleeve, document pocket and organized interior. Ready for the next journey.', '10.01')}
-    <div class="portrait-side">${await item('Leather Passport Wallet', 'A slim black passport and card wallet with gold corner detail and branding.', '10.02')}${await item('The Long-Haul Box', 'Pillow, blanket, bottle, power bank, eye mask and pouch, presented as one journey kit.', '10.03')}</div>
+    ${await item('The Monolith', 'An insulated bottle with bold geometry and a matte finish. A functional object with a sculptural presence.', '09.01')}
+    <div class="portrait-side">${await item('The Morning Set', 'A travel tumbler, reusable filter and selected coffee for a considered morning ritual.', '09.02')}${await item('Copper Vacuum Bottle', 'Warm metallic finish and vacuum insulation — heritage character, modern function.', '09.03')}</div>
   </div>
 `);
 
-page(11, 'Packaging solutions', `
-  ${heading('10 / Packaging solutions', 'Build anticipation.<br><em>Reveal something special.</em>')}
+page(10, 'Eco & wellness', `
+  ${heading('09 / Eco collection & wellness', 'A thoughtful start.<br><em>A little more balance.</em>')}
+  <div class="composition spotlight reverse">
+    ${await item('The Eco Welcome Box', 'A recycled notebook, reusable bottle, tech pouch and plantable welcome card. An onboarding collection with a considered material story.', '10.01', 'feature')}
+    <div class="supporting">${await item('Coffee-Waste Desk Set', 'Pen holder, tray and coaster from repurposed coffee grounds — waste, redesigned.', '10.02')}${await item('Branded Yoga Mat Duo', 'Rolled yoga mats in forest green and charcoal, with discreet branding.', '10.03')}</div>
+  </div>
+`);
+
+page(11, 'Apparel & aprons', `
+  ${heading('10 / Apparel, uniforms & aprons', 'Your people.<br><em>Your presence.</em>', 'A shared identity, expressed in the details your team wears every day.')}
+  <div class="composition fashion">
+    ${await item('Hospitality Collection', 'Coordinated front-of-house and service uniforms for hotels, dining and guest teams.', '11.01')}
+    <div class="product"><p class="editorial-quote">Made to represent.</p>${await photo('Corporate Classic Collection')}<div class="product-copy"><div class="product-meta"><span>Apparel & uniforms</span><span>11.02</span></div><h3>Corporate Classic Collection</h3><p>Refined everyday uniforms for teams who represent the brand from the first greeting.</p><a class="product-link" href="${site}/products/apparel-uniforms">Explore collection ↗</a></div></div>
+  </div>
+`);
+
+page(12, 'Staff ID & keychains', `
+  ${heading('11 / Staff ID & keychains', 'Identity is<br><em>in the details.</em>')}
+  <div class="composition portrait identity">
+    ${await item('Premium Portrait Staff Badge', 'Gold trim, a premium lanyard and considered brand detailing for the people who make the first impression.', '12.01')}
+    <div class="portrait-side">${await item('Leather Loop Keychain Set', 'Black leather loops, metal hardware and gold brand plaques.', '12.02')}${await item('Round Metal Logo Keychains', 'Brushed silver key tags with logo engraving and braided cord attachments.', '12.03')}</div>
+  </div>
+`);
+
+await sectionCover(
+  13, 'Awards', 'The Alliance',
+  '12 / Awards & recognition', 'Give achievement<br><em>a form.</em>',
+  'Recognition pieces in wood, metal, crystal and light — designed to mark partnership, progress and lasting contribution.',
+  'The Alliance', 'Natural wood and black metal — stronger together.'
+);
+
+page(14, 'Awards & luxury gifts', `
+  ${heading('13 / Awards & luxury gifts', 'Recognition<br><em>worth keeping.</em>')}
+  <div class="composition spotlight">
+    ${await item('The Orbit', 'Natural wood and polished gold in sculptural balance. A recognition piece that speaks of possibility, momentum and growth.', '14.01', 'feature')}
+    <div class="supporting">${await item('The Edge-Lit Falcon', 'Engraved acrylic and concealed lighting bring an abstract falcon into focus.', '14.02')}${await item('The Architectural Bakhoor Sculpture', 'A fragrance ritual reimagined in a contemporary architectural form.', '14.03')}</div>
+  </div>
+`);
+
+page(15, 'Recognition collection', `
+  ${heading('14 / Awards & recognition', 'Partnership.<br><em>Progress. Legacy.</em>', 'Further pieces from the live awards collection — each one shaped around the story you want to honour.')}
+  <div class="composition gallery"><div class="gallery-products">
+    ${await item('The Bridge', 'Two forms united by a golden connection — collaboration given a lasting structure.', '15.01')}
+    ${await item('The Radiance', 'Optical crystal and cascading gold detail — excellence that continues to shine.', '15.02')}
+    ${await item('The Legacy', 'Rich natural wood in a sculptural form — dedication remembered over time.', '15.03')}
+  </div><div class="editorial-note"><span class="editorial-quote">One moment.<br>Lasting form.</span><p>Explore the full awards edit on theunboxing.ae.</p></div></div>
+`);
+
+await sectionCover(
+  16, 'Travel', 'The Long-Haul Box',
+  '15 / Travel collection', 'Go further.<br><em>Carry your story.</em>',
+  'Companions for departure, arrival and everything between — leather, kits and considered travel essentials.',
+  'The Long-Haul Box', 'Pillow, blanket, bottle and essentials — every journey, elevated.',
+  { fill: true }
+);
+
+page(17, 'Travel collection', `
+  ${heading('16 / Travel collection', 'On the move.<br><em>Still considered.</em>', 'Considered companions for the next departure, arrival and everything between.')}
+  <div class="composition portrait">
+    ${await item('Voyager Weekender Duffel', 'A leather overnight bag with trolley sleeve, document pocket and organized interior. Ready for the next journey.', '17.01')}
+    <div class="portrait-side">${await item('Leather Passport Wallet', 'A slim black passport and card wallet with gold corner detail and branding.', '17.02')}${await item('Leather Travel Document Organizer', 'Zippered leather organizer for passport, cards and tickets — travel papers, composed.', '17.03')}</div>
+  </div>
+`);
+
+page(18, 'Packaging solutions', `
+  ${heading('17 / Packaging solutions', 'Build anticipation.<br><em>Reveal something special.</em>')}
   <div class="composition spotlight packaging">
-    ${await item('Kinetic Gear Reveal Box', 'Doors open. Gears move. The product is revealed. A mechanical opening sequence that makes the packaging part of the experience.', '11.01', 'feature')}
-    <div class="supporting">${await item('Illuminated Museum Display Box', 'A lit showcase that turns a single object into an exhibit.', '11.02')}${await item('Wood Lattice Reveal Box', 'A laser-cut lattice lid and suede-lined compartments in dark wood.', '11.03')}</div>
+    ${await item('Kinetic Gear Reveal Box', 'Doors open. Gears move. The product is revealed. A mechanical opening sequence that makes the packaging part of the experience.', '18.01', 'feature')}
+    <div class="supporting">${await item('Illuminated Museum Display Box', 'A lit showcase that turns a single object into an exhibit.', '18.02')}${await item('Magnetic Perfume Presentation Boxes', 'Magnetic closure and composed presentation — fragrance, revealed with intention.', '18.03')}</div>
   </div>
 `);
 
@@ -185,19 +261,19 @@ async function materialCover(number, label, file, alt, kicker, title, blurb, cap
 }
 
 await materialCover(
-  12, 'Leather', 'leather-chess.jpg', 'Leather chess set with gold and gunmetal pieces',
-  '11 / Leather', 'Leather<br><em>that lasts.</em>',
+  19, 'Leather', 'leather-chess.jpg', 'Leather chess set with gold and gunmetal pieces',
+  '18 / Leather', 'Leather<br><em>that lasts.</em>',
   'Rich grain, precise stitching and a presence that deepens with every use — leather pieces made for the desk, the journey and the gift that stays.',
   'Leather Chess Set', 'Gold and gunmetal pieces on a leather board — texture with quiet authority.'
 );
 
-page(13, 'Leather pieces', `
-  <header class="page-heading compact"><span class="kicker">12 / Leather</span><h2>Objects with<br><em>natural character.</em></h2></header>
+page(20, 'Leather pieces', `
+  <header class="page-heading compact"><span class="kicker">19 / Leather</span><h2>Objects with<br><em>natural character.</em></h2></header>
   <div class="mat-hero-band">
     <div class="mat-hero">
       ${await matPhoto('duffel.jpg', 'Cognac leather weekender duffel', `${site}/br-materials/leather`)}
       <div class="mat-hero-caption">
-        <div class="product-meta"><span>Leather</span><span>12.01</span></div>
+        <div class="product-meta"><span>Leather</span><span>19.01</span></div>
         <h3>Voyager Weekender</h3>
         <p>Cognac leather, brass hardware and a form made for the next departure.</p>
         <a class="product-link" href="${site}/br-materials/leather">Explore leather ↗</a>
@@ -207,7 +283,7 @@ page(13, 'Leather pieces', `
       <article>
         ${await matPhoto('watch-box.jpg', 'Leather watch presentation box', `${site}/br-materials/leather`)}
         <div>
-          <div class="product-meta"><span>Leather</span><span>12.02</span></div>
+          <div class="product-meta"><span>Leather</span><span>19.02</span></div>
           <h3>Watch Presentation</h3>
           <p>Pebbled leather and suede cushions for five timepieces.</p>
           <a class="product-link" href="${site}/br-materials/leather">Explore ↗</a>
@@ -216,7 +292,7 @@ page(13, 'Leather pieces', `
       <article>
         ${await matPhoto('cufflinks.jpg', 'Leather cufflink presentation box', `${site}/br-materials/leather`)}
         <div>
-          <div class="product-meta"><span>Leather</span><span>12.03</span></div>
+          <div class="product-meta"><span>Leather</span><span>19.03</span></div>
           <h3>Cufflink Box</h3>
           <p>Cognac leather, suede lining and brushed metal pairs.</p>
           <a class="product-link" href="${site}/br-materials/leather">Explore ↗</a>
@@ -226,13 +302,13 @@ page(13, 'Leather pieces', `
   </div>
 `, '', 'Leather');
 
-page(14, 'Leather collection', `
-  <header class="page-heading compact"><span class="kicker">13 / Leather</span><h2>Crafted for<br><em>everyday presence.</em></h2></header>
+page(21, 'Leather collection', `
+  <header class="page-heading compact"><span class="kicker">20 / Leather</span><h2>Crafted for<br><em>everyday presence.</em></h2></header>
   <div class="mat-stagger">
     <article>
       ${await matPhoto('tech-organizer.jpg', 'Leather tech organizer', `${site}/br-materials/leather`)}
       <div class="mat-copy">
-        <div class="product-meta"><span>Leather</span><span>13.01</span></div>
+        <div class="product-meta"><span>Leather</span><span>20.01</span></div>
         <h3>Tech Organizer</h3>
         <p>Structured leather, precise compartments and everyday essentials — order that feels intentional.</p>
         <a class="product-link" href="${site}/br-materials/leather">Explore leather ↗</a>
@@ -241,7 +317,7 @@ page(14, 'Leather collection', `
     <article>
       ${await matPhoto('leather-02.jpg', 'Leather desk accessory', `${site}/br-materials/leather`)}
       <div class="mat-copy">
-        <div class="product-meta"><span>Leather</span><span>13.02</span></div>
+        <div class="product-meta"><span>Leather</span><span>20.02</span></div>
         <h3>Desk Companion</h3>
         <p>Grain, edge and tone — a leather piece made for the executive desk.</p>
         <a class="product-link" href="${site}/br-materials/leather">Explore leather ↗</a>
@@ -250,7 +326,7 @@ page(14, 'Leather collection', `
     <article>
       ${await matPhoto('leather-03.jpg', 'Leather travel accessory', `${site}/br-materials/leather`)}
       <div class="mat-copy">
-        <div class="product-meta"><span>Leather</span><span>13.03</span></div>
+        <div class="product-meta"><span>Leather</span><span>20.03</span></div>
         <h3>Travel Leather</h3>
         <p>Compact form, lasting finish — leather that moves with you.</p>
         <a class="product-link" href="${site}/br-materials/leather">Explore leather ↗</a>
@@ -260,36 +336,36 @@ page(14, 'Leather collection', `
 `, '', 'Leather');
 
 await materialCover(
-  15, 'Marble', 'opener-marble.jpg', 'Marble chess set with gold accents',
-  '14 / Marble', 'Marble<br><em>with presence.</em>',
+  22, 'Marble', 'opener-marble.jpg', 'Marble chess set with gold accents',
+  '21 / Marble', 'Marble<br><em>with presence.</em>',
   'Cool stone, sculptural weight and a finish that turns a desk piece into a statement — marble for the rooms where decisions linger.',
   'Marble Chess Set', 'Black and white marble, gold accents — a different perspective.'
 );
 
 const watchesMarble = await localImg('watches-marble.jpg');
-page(16, 'Marble pieces', `
+page(23, 'Marble pieces', `
   <div class="mat-immersive-photo"><img src="${watchesMarble}" alt="Executive watches on green marble" decoding="sync"></div>
   <div class="mat-immersive-content">
     <div class="running">${logo}<span>Marble</span></div>
     <div class="mat-immersive-main">
-      <span class="kicker">15 / Marble</span>
+      <span class="kicker">22 / Marble</span>
       <h2>Stone given<br><em>a quiet form.</em></h2>
-      <div class="product-meta"><span>Marble</span><span>15.01</span></div>
+      <div class="product-meta"><span>Marble</span><span>22.01</span></div>
       <h3>Executive Watch Edit</h3>
       <p>Gold and silver on green marble — a quiet, ceremonial presentation for pieces that mark time.</p>
       <a class="product-link" href="${site}/br-materials/marble">Explore marble ↗</a>
     </div>
-    <footer class="folio"><span>The Unboxing</span><span>Marble</span><span>16 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
+    <footer class="folio"><span>The Unboxing</span><span>Marble</span><span>23 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
   </div>
 `, 'mat-immersive');
 
-page(17, 'Marble collection', `
-  <header class="page-heading compact"><span class="kicker">16 / Marble</span><h2>Surfaces that<br><em>hold the room.</em></h2></header>
+page(24, 'Marble collection', `
+  <header class="page-heading compact"><span class="kicker">23 / Marble</span><h2>Surfaces that<br><em>hold the room.</em></h2></header>
   <div class="mat-squares">
     <article class="mat-squares-feature">
       <div class="mat-squares-shot">${await matPhoto('marble-game.jpg', 'Marble tic-tac-toe with gold branding', `${site}/br-materials/marble`)}</div>
       <div class="mat-squares-copy">
-        <div class="product-meta"><span>Marble</span><span>16.01</span></div>
+        <div class="product-meta"><span>Marble</span><span>23.01</span></div>
         <h3>Marble Game Set</h3>
         <p>White marble, gold inlay and a sculptural board for the desk or lounge.</p>
         <a class="product-link" href="${site}/br-materials/marble">Explore marble ↗</a>
@@ -298,14 +374,14 @@ page(17, 'Marble collection', `
     <div class="mat-squares-pair">
       <article>
         <div class="mat-squares-shot">${await matPhoto('marble-02.jpg', 'Marble chess set', `${site}/br-materials/marble`)}</div>
-        <div class="product-meta"><span>Marble</span><span>16.02</span></div>
+        <div class="product-meta"><span>Marble</span><span>23.02</span></div>
         <h3>Marble Chess Set</h3>
         <p>Black and cream marble with gold trim — presence for the boardroom.</p>
         <a class="product-link" href="${site}/br-materials/marble">Explore ↗</a>
       </article>
       <article>
         <div class="mat-squares-shot">${await matPhoto('marble-03.jpg', 'Marble desk lamp', `${site}/br-materials/marble`)}</div>
-        <div class="product-meta"><span>Marble</span><span>16.03</span></div>
+        <div class="product-meta"><span>Marble</span><span>23.03</span></div>
         <h3>Marble Lamp</h3>
         <p>Veined marble and brushed gold — light with lasting weight.</p>
         <a class="product-link" href="${site}/br-materials/marble">Explore ↗</a>
@@ -315,18 +391,18 @@ page(17, 'Marble collection', `
 `, '', 'Marble');
 
 await materialCover(
-  18, 'Crystal', 'crystal-cover.jpg', 'Crystal Dubai skyline sculpture',
-  '17 / Crystal', 'Crystal<br><em>in the light.</em>',
+  25, 'Crystal', 'crystal-cover.jpg', 'Crystal Dubai skyline sculpture',
+  '24 / Crystal', 'Crystal<br><em>in the light.</em>',
   'Optical clarity, sculptural edges and the play of light — pieces made to mark partnership, achievement and presence.',
   'Dubai Skyline', 'Burj Khalifa and the city in crystal — a landmark presence for recognition.'
 );
 
-page(19, 'Crystal pieces', `
+page(26, 'Crystal pieces', `
   <div class="running">${logo}<span>Crystal</span></div>
   <div class="page-body">
     <div class="mat-crystal-layout">
       <header class="mat-crystal-head">
-        <span class="kicker">18 / Crystal</span>
+        <span class="kicker">25 / Crystal</span>
         <h2>Clarity given<br><em>a form.</em></h2>
       </header>
       <div class="mat-crystal-frame">
@@ -334,7 +410,7 @@ page(19, 'Crystal pieces', `
       </div>
       <div class="mat-crystal-foot">
         <div>
-          <div class="product-meta"><span>Crystal</span><span>18.01</span></div>
+          <div class="product-meta"><span>Crystal</span><span>25.01</span></div>
           <h3>Handshake Award</h3>
           <p>A crystal handshake that marks partnership — optical clarity and a sculptural presence for recognition moments.</p>
           <a class="product-link" href="${site}/br-materials/crystal">Explore crystal ↗</a>
@@ -343,22 +419,22 @@ page(19, 'Crystal pieces', `
       </div>
     </div>
   </div>
-  <footer class="folio"><span>The Unboxing</span><span>Crystal</span><span>19 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
+  <footer class="folio"><span>The Unboxing</span><span>Crystal</span><span>26 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
 `, 'mat-crystal');
 
-page(20, 'Crystal collection', `
+page(27, 'Crystal collection', `
   <div class="running">${logo}<span>Crystal</span></div>
   <div class="page-body">
     <div class="mat-cg-layout">
       <header class="mat-cg-head">
-        <span class="kicker">19 / Crystal</span>
+        <span class="kicker">26 / Crystal</span>
         <h2>Recognition<br><em>worth keeping.</em></h2>
       </header>
       <div class="mat-cg-stack">
         <article class="mat-cg-row">
           <div class="mat-cg-shot">${await matPhoto('crystal-04.jpg', 'Crystal award sculpture', `${site}/br-materials/crystal`)}</div>
           <div class="mat-cg-copy">
-            <div class="product-meta"><span>Crystal</span><span>19.01</span></div>
+            <div class="product-meta"><span>Crystal</span><span>26.01</span></div>
             <h3>Award Sculpture</h3>
             <p>Clear geometry and a polished base — designed for the moment of recognition.</p>
             <a class="product-link" href="${site}/br-materials/crystal">Explore crystal ↗</a>
@@ -367,7 +443,7 @@ page(20, 'Crystal collection', `
         <article class="mat-cg-row">
           <div class="mat-cg-shot">${await matPhoto('award-01.jpg', 'Crystal recognition piece', `${site}/br-materials/crystal`)}</div>
           <div class="mat-cg-copy">
-            <div class="product-meta"><span>Crystal</span><span>19.02</span></div>
+            <div class="product-meta"><span>Crystal</span><span>26.02</span></div>
             <h3>Recognition Piece</h3>
             <p>Faceted crystal with space for branding.</p>
             <a class="product-link" href="${site}/br-materials/crystal">Explore ↗</a>
@@ -376,7 +452,7 @@ page(20, 'Crystal collection', `
         <article class="mat-cg-row">
           <div class="mat-cg-shot">${await matPhoto('crystal-03.jpg', 'Crystal presentation piece', `${site}/br-materials/crystal`)}</div>
           <div class="mat-cg-copy">
-            <div class="product-meta"><span>Crystal</span><span>19.03</span></div>
+            <div class="product-meta"><span>Crystal</span><span>26.03</span></div>
             <h3>Presentation Crystal</h3>
             <p>Optical depth — light as part of the gift.</p>
             <a class="product-link" href="${site}/br-materials/crystal">Explore ↗</a>
@@ -385,11 +461,11 @@ page(20, 'Crystal collection', `
       </div>
     </div>
   </div>
-  <footer class="folio"><span>The Unboxing</span><span>Crystal</span><span>20 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
+  <footer class="folio"><span>The Unboxing</span><span>Crystal</span><span>27 / ${String(TOTAL_PAGES).padStart(2, '0')}</span></footer>
 `, 'mat-crystal-gallery');
 
 const qr = await QRCode.toDataURL(`${site}/request-a-quote`, { width: 320, margin: 1, color: { dark: '#181818ff', light: '#ffffffff' } });
-page(21, 'Let’s create together', `
+page(28, 'Let’s create together', `
   ${heading('Your next unboxing starts here', 'Your story.<br><em>Our next creation.</em>', 'Tell us who it’s for, what the occasion means and how you want people to feel. We’ll build the experience around it.')}
   <div class="brief"><div><span>01 / THE PEOPLE</span><h3>Who is it for?</h3><p>New team members, valued clients or the people celebrating a milestone.</p></div><div><span>02 / THE IDEA</span><h3>What stays with them?</h3><p>Your preferred pieces, the brand story and the opening experience.</p></div><div><span>03 / THE DETAILS</span><h3>Let’s make it happen.</h3><p>Share your quantity, budget, delivery location and target date.</p></div></div>
   <div class="contact-details"><div class="contact-links"><a class="email" href="mailto:hello@theunboxing.ae">hello@theunboxing.ae</a><a href="tel:+971506023071">+971 50 602 3071</a><a href="https://wa.me/971506023071">Start a conversation on WhatsApp ↗</a><a href="${site}">theunboxing.ae</a><span class="location">United Arab Emirates</span></div><a class="qr-link" href="${site}/request-a-quote"><img src="${qr}" alt="Scan to request a quote from The Unboxing"><span>Let’s start your project</span></a></div>
@@ -401,8 +477,8 @@ const fonts = await Promise.all(['Book', 'Light', 'Medium'].map(async (weight) =
 const fontCSS = fonts.map((font, i) => `@font-face{font-family:Catalogue;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:${[400, 300, 500][i]};font-display:block}`).join('\n');
 const css = await fs.readFile(path.join(root, 'scripts/catalogue.css'), 'utf8');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="The Unboxing: an editorial collection of corporate gifts, branded merchandise, experiences and materials. ${TOTAL_PAGES} pages, ready to save as PDF."><title>The Unboxing — The Art of Giving</title><style>${fontCSS}\n${css}</style></head><body>
-<header class="toolbar"><div><strong>The Unboxing / The Art of Giving</strong><p>${TOTAL_PAGES} pages · ${used.size} selected products & experiences · A4 portrait</p></div><div class="toolbar-controls"><label for="page-picker">Jump to catalogue page</label><select id="page-picker">${pageLabels.map((label, i) => `<option value="${i + 1}">${String(i + 1).padStart(2, '0')} — ${escape(label)}</option>`).join('')}</select><button type="button" id="print-button">Save as PDF / Print</button></div></header>
-<p class="print-tip" id="print-status" role="status">To export: Save as PDF · A4 portrait · 100% scale · No margins · Background graphics on · Headers and footers off</p>
+<header class="toolbar"><div><strong>The Unboxing / The Art of Giving</strong><p>${TOTAL_PAGES} pages · ${used.size} selected products & experiences · A4 portrait</p></div><div class="toolbar-controls"><a href="/catalogue" style="display:inline-flex;align-items:center;padding:11px 16px;border:1px solid #181818;background:#181818;color:#fff;font-size:12px">Open flip book</a><label for="page-picker">Jump to catalogue page</label><select id="page-picker">${pageLabels.map((label, i) => `<option value="${i + 1}">${String(i + 1).padStart(2, '0')} — ${escape(label)}</option>`).join('')}</select><button type="button" id="print-button">Save as PDF / Print</button></div></header>
+<p class="print-tip" id="print-status" role="status">Prefer the book experience? Open Flip book view for two pages at a time with page-turn animation. To export: Save as PDF · A4 portrait · 100% scale · No margins · Background graphics on · Headers and footers off</p>
 <main class="pages">${pages.join('\n')}</main>
 <script>
 function fitPages(){const width=document.documentElement.clientWidth;const space=width-(width<=600?20:32);document.documentElement.style.setProperty('--scale',Math.min(1,space/(210*96/25.4)));}
