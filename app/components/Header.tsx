@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 const MenuDrawer = dynamic(() => import("./MenuDrawer"), { ssr: false });
-const TopMenuDrawer = dynamic(() => import("./TopMenuDrawer"), { ssr: false });
 const SearchOverlay = dynamic(() => import("./SearchOverlay"), { ssr: false });
 
 function SearchIcon() {
@@ -91,16 +90,15 @@ export default function Header({
     return () => window.removeEventListener("scroll", onScroll);
   }, [overlay]);
 
-  const isSolid = !overlay || isScrolled || isMenuOpen;
+  const isSolid = !overlay || isScrolled;
   const textColor = isSolid ? "text-black" : "text-white";
-  const drawerTop = 72 + (overlay ? promoOffset : 0);
 
   return (
     <>
       <header
         className={`z-50 h-[72px] transition-colors duration-300 ${
           overlay ? "fixed right-0 left-0" : "sticky top-0"
-        } ${isSolid ? "bg-white" : "bg-transparent"} ${isMenuOpen ? "border-b border-black/8" : ""}`}
+        } ${isSolid ? "bg-white" : "bg-transparent"}`}
         style={overlay ? { top: promoOffset } : undefined}
       >
         <div className="relative mx-auto grid h-full max-w-[1440px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 md:flex md:items-center md:justify-between md:px-8 md:py-6 lg:px-16">
@@ -116,7 +114,6 @@ export default function Header({
             href="/"
             aria-label="The Unboxing - go to homepage"
             className={`col-start-1 flex min-h-11 items-baseline gap-[0.3em] self-center whitespace-nowrap no-underline transition-colors duration-300 max-md:items-center ${textColor} md:absolute md:top-1/2 md:left-1/2 md:min-h-0 md:-translate-x-1/2 md:-translate-y-1/2 md:gap-[0.35em]`}
-            onClick={closeMenu}
           >
             <span className="text-[9px] leading-none font-medium tracking-normal uppercase sm:text-[10px] md:text-xs">
               The
@@ -139,13 +136,10 @@ export default function Header({
             </IconButton>
             <button
               type="button"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-label="menu toggle"
               aria-expanded={isMenuOpen}
-              aria-controls="desktop-top-navigation"
-              onClick={() => {
-                setIsSearchOpen(false);
-                setIsMenuOpen((open) => !open);
-              }}
+              aria-controls="main-navigation"
+              onClick={() => setIsMenuOpen(true)}
               className={`flex h-11 min-w-11 cursor-pointer items-center justify-center gap-0 border-0 bg-transparent p-0 md:h-auto md:min-w-0 ${textColor}`}
             >
               <MenuIcon />
@@ -155,12 +149,7 @@ export default function Header({
         </div>
       </header>
 
-      {/* Desktop: slides down from top */}
-      <TopMenuDrawer isOpen={isMenuOpen} onClose={closeMenu} topOffset={drawerTop} />
-      {/* Mobile: side drawer */}
-      <div className="md:hidden">
-        <MenuDrawer isOpen={isMenuOpen} onClose={closeMenu} />
-      </div>
+      <MenuDrawer isOpen={isMenuOpen} onClose={closeMenu} />
       <SearchOverlay isOpen={isSearchOpen} onClose={closeSearch} />
     </>
   );

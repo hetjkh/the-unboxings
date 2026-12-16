@@ -2,16 +2,120 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { NavPayload } from "@/lib/cms/nav";
-import {
-  defaultByMaterialsLinks,
-  defaultIndustriesLinks,
-  defaultIndustryFeatures,
-  defaultProductFeatures,
-  defaultProductsLinks,
-  drawerPrimaryLinks,
-  secondaryLinks,
-} from "@/lib/nav/defaults";
 import CmsImage from "./CmsImage";
+
+// ─── Navigation Data ────────────────────────────────────────────────────────
+
+const defaultProductsLinks = [
+  { label: "Tech & Electronics", href: "/products/tech-electronics" },
+  { label: "Drinkware", href: "/products/drinkware" },
+  { label: "Office Essentials", href: "/products/office-essentials" },
+  { label: "Executive Gifts", href: "/products/executive-gifts" },
+  { label: "Eco Collection", href: "/products/eco-collection" },
+  { label: "Health & Wellness", href: "/products/health-wellness" },
+  { label: "Apparel & Uniforms", href: "/products/apparel-uniforms" },
+  { label: "Aprons", href: "/products/aprons" },
+  { label: "Staff ID", href: "/products/staff-id" },
+  { label: "Keychains", href: "/products/keychains" },
+  { label: "Awards & Recognition", href: "/products/awards-recognition" },
+  { label: "Packaging Solutions", href: "/products/packaging-solutions" },
+  { label: "Luxury Gifts", href: "/products/luxury-gifts" },
+  { label: "Luxury Writing", href: "/products/luxury-writing" },
+  { label: "Travel Collection", href: "/products/travel-collection" },
+];
+
+const primaryLinks = [
+  { label: "Collections", panel: "products" as MenuPanel },
+  { label: "By Materials", panel: "materials" as MenuPanel },
+  { label: "By Industry", href: "/industries" },
+  { label: "Brand Stories", href: "/inspiration-gallery" },
+  { label: "Behind the Design", href: "/behind-the-design" },
+  { label: "Materials", href: "/materials" },
+  { label: "Ideas & Insights", href: "/resources" },
+];
+
+const secondaryLinks = [
+  { label: "About Us", href: "/about" },
+  { label: "Our Process", href: "/about#process" },
+  { label: "FAQ", href: "/faq" },
+];
+
+const defaultIndustriesLinks = [
+  { label: "Real Estate", href: "/industries" },
+  { label: "Hospitality", href: "/industries" },
+  { label: "Government", href: "/industries" },
+  { label: "Healthcare", href: "/industries" },
+  { label: "Health & Wellness", href: "/industries" },
+  { label: "Education", href: "/industries" },
+  { label: "Aviation", href: "/industries" },
+  { label: "Construction", href: "/industries" },
+  { label: "Technology", href: "/industries" },
+  { label: "Finance", href: "/industries" },
+  { label: "Automotive", href: "/industries" },
+  { label: "Luxury", href: "/industries" },
+  { label: "Retail", href: "/industries" },
+];
+
+const defaultIndustryFeatures = [
+  {
+    name: "Real Estate",
+    image: "/industries/real-estate.webp",
+    href: "/industries",
+  },
+  {
+    name: "Hospitality",
+    image: "/industries/hospitality.webp",
+    href: "/industries",
+  },
+  {
+    name: "Healthcare",
+    image: "/industries/healthcare.webp",
+    href: "/industries",
+  },
+  {
+    name: "Luxury",
+    image: "/industries/luxury.webp",
+    href: "/industries",
+  },
+];
+
+const defaultProductFeatures = [
+  {
+    name: "Employee Welcome Kits",
+    image: "/bo.webp",
+    href: "/solutions",
+  },
+  {
+    name: "Executive Gifts",
+    image: "/products/15.jpg",
+    href: "/products/executive-gifts",
+  },
+  {
+    name: "Eco Collection",
+    image: "/products/21.jpg",
+    href: "/products/eco-collection",
+  },
+  {
+    name: "Tech & Electronics",
+    image: "/products/07.jpg",
+    href: "/products/tech-electronics",
+  },
+];
+
+const defaultByMaterialsLinks = [
+  { label: "Acrylic", href: "/br-materials/acrylic", image: "/materials/tiles/acrylic.webp" },
+  { label: "Wood", href: "/br-materials/wood", image: "/materials/tiles/wood.webp" },
+  { label: "Leather", href: "/br-materials/leather", image: "/materials/tiles/leather.webp" },
+  { label: "Marble", href: "/br-materials/marble", image: "/materials/tiles/marble.webp" },
+  { label: "Brass", href: "/br-materials/brass", image: "/materials/tiles/brass.webp" },
+  { label: "Steel", href: "/br-materials/steel", image: "/materials/tiles/steel.webp" },
+  { label: "Crystal", href: "/br-materials/crystal", image: "/materials/tiles/crystal.webp" },
+  { label: "Resin", href: "/br-materials/resin", image: "/materials/tiles/resin.webp" },
+  { label: "Fabric", href: "/br-materials/fabric", image: "/materials/tiles/fabric.webp" },
+  { label: "Glass", href: "/br-materials/glass", image: "/materials/tiles/glass.webp" },
+  { label: "Concrete", href: "/br-materials/concrete", image: "/materials/tiles/concrete.webp" },
+  { label: "Recycled", href: "/br-materials/recycled", image: "/materials/tiles/recycled.webp" },
+];
 
 type MenuPanel = "main" | "products" | "materials" | "industries";
 
@@ -230,12 +334,12 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
             {/* ── Main Panel ── */}
             <nav inert={activePanel !== "main"} aria-label="Main menu" className="flex h-full min-w-full flex-[0_0_100%] flex-col overflow-y-auto overscroll-y-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
               <ul className="m-0 list-none p-0">
-                {drawerPrimaryLinks.map((link) => (
+                {primaryLinks.map((link) => (
                   <li key={link.label}>
                     {"panel" in link ? (
                       <button
                         type="button"
-                        onClick={(event) => openSubPanel(link.panel, event.currentTarget)}
+                        onClick={(event) => openSubPanel(link.panel!, event.currentTarget)}
                         className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent py-2 text-left text-xl leading-7 font-bold tracking-[0.02em] text-black uppercase md:min-h-0 md:text-2xl md:leading-8"
                       >
                         {link.label}
@@ -353,7 +457,7 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
                       className="group relative block aspect-[4/5] overflow-hidden bg-[#111] no-underline outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
                     >
                       <CmsImage
-                        src={link.image ?? "/materials/tiles/acrylic.webp"}
+                        src={link.image}
                         alt={link.label}
                         fill
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
