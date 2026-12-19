@@ -3,11 +3,13 @@ import Image from "next/image";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import DeferredHomeMotion from "../components/DeferredHomeMotion";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Material Library | The Unboxing",
   description: "Explore the materials, finishes and product applications available for custom brand experiences.",
-};
+  path: "/materials",
+});
 
 const materials = [
   {

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions | The Unboxing",
   description:
     "Terms and Conditions for using The Unboxing website and commissioning corporate gifting, merchandise and packaging services.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 const sections = [
   {

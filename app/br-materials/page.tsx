@@ -4,13 +4,15 @@ import Footer from "../components/Footer";
 import ProductGrid from "../components/ProductGrid";
 import CollectionImagePreload from "../components/CollectionImagePreload";
 import { getBrCatalog } from "@/lib/cms/br-queries";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "By Materials | The Unboxing",
   description: "Browse the By Materials collection and contact our team for a tailored proposal.",
-};
+  path: "/br-materials",
+});
 
 export default async function BrMaterialsPage() {
   const catalog = await getBrCatalog();

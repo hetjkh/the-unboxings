@@ -1,6 +1,14 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import type { ReactNode } from "react";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Shop by Occasion | Corporate Gifts UAE | The Unboxing",
+  description:
+    "Find branded gifts for employee welcome, client appreciation, events, milestones and other corporate occasions with The Unboxing.",
+  path: "/occasions",
+});
 
 function Icon({ children }: { children: ReactNode }) {
   return (

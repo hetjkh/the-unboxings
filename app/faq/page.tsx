@@ -3,12 +3,14 @@ import Footer from "../components/Footer";
 import FaqAccordion from "../components/FaqAccordion";
 import DeferredHomeMotion from "../components/DeferredHomeMotion";
 import { faqs } from "../data/faqs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "FAQ | The Unboxing — Corporate Gifts UAE",
   description:
     "Answers about MOQs, lead times, branding methods, sampling, packaging, and delivery for The Unboxing.",
-};
+  path: "/faq",
+});
 
 export default function FAQPage() {
   return (

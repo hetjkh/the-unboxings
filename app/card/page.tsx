@@ -4,22 +4,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { profile } from "./profile";
 import styles from "./card.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: `${profile.name} | ${profile.company}`,
   description: `Connect with ${profile.name}, ${profile.role} at ${profile.company}. Bespoke gifting, branded merchandise and packaging in Dubai.`,
-  alternates: { canonical: "/card" },
-  openGraph: {
-    title: `${profile.name} | ${profile.company}`,
-    description: "Considered gifts. Lasting impressions. Let's create something worth keeping.",
-    url: profile.cardUrl,
-  },
-  twitter: {
-    card: "summary",
-    title: `${profile.name} | ${profile.company}`,
-    description: `Connect with ${profile.name}, ${profile.role}.`,
-  },
-};
+  path: "/card",
+});
 
 function Icon({ children }: { children: ReactNode }) {
   return (

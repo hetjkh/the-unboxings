@@ -8,6 +8,7 @@ import FormattedText from "../../../components/FormattedText";
 import CmsImage from "../../../components/CmsImage";
 import { getCatalog, getProductById } from "@/lib/cms/queries";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -47,10 +48,12 @@ export async function generateMetadata({
   const { productId } = await params;
   const product = await getProductById(resolveProductId(productId));
   if (!product) return { title: "Product | The Unboxing" };
-  return {
+  return pageMetadata({
     title: `${plainTextFromRich(product.name)} | The Unboxing`,
     description: plainTextFromRich(product.description),
-  };
+    path: `/products/${product.categorySlug}/${product._id}`,
+    image: product.image,
+  });
 }
 
 export default async function ProductDetailPage({

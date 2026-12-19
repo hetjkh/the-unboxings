@@ -1,6 +1,14 @@
 import Image from "next/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Case Studies | Corporate Gifting Projects | The Unboxing",
+  description:
+    "See how The Unboxing delivered welcome kits, handover gifts and branded experiences for companies across the UAE.",
+  path: "/case-studies",
+});
 
 const caseStudies = [
   {

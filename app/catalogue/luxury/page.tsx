@@ -3,13 +3,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import manifest from '@/public/luxury-catalogue/manifest.json';
 import styles from './catalogue.module.css';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Luxury Experience Catalogue 2026 | The Unboxing',
   description: 'Explore our 22-page collection of considered corporate gifting, bespoke packaging, materials and memorable brand experiences. Download the 2026 catalogue.',
-  alternates: { canonical: '/catalogue/luxury' },
-  openGraph: { title: 'The Unboxing — The Collection / 2026', description: 'Not just given. Remembered. Discover the luxury experience catalogue.', url: '/catalogue/luxury', images: [{ url: '/luxury-catalogue/previews/page-01.jpg', width: 1280, height: 800, alt: 'The Unboxing luxury catalogue cover' }] },
-};
+  path: '/catalogue/luxury',
+  image: {
+    url: '/luxury-catalogue/previews/page-01.jpg',
+    width: 1280,
+    height: 800,
+    alt: 'The Unboxing luxury catalogue cover',
+  },
+});
 const pdf = '/luxury-catalogue/The-Unboxing-Luxury-Experience-2026.pdf';
 const selections = [
   { page: '05', label: '01 / People & relationships', title: 'Recognition that feels personal.', description: 'Employee welcomes, client appreciation and occasions that deserve a considered gesture.' },

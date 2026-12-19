@@ -6,8 +6,16 @@ import { getSiteSettings } from "@/lib/cms/site-settings";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
 import { buildWhatsAppUrl, solutionInquiryMessage } from "@/lib/whatsapp";
 import FormattedText from "../components/FormattedText";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export const metadata = pageMetadata({
+  title: "Branded Corporate Solutions | The Unboxing",
+  description:
+    "Curated corporate gifting solutions for welcome kits, events, executive gifts, staff ID and packaging — customized to your brand in the UAE.",
+  path: "/solutions",
+});
 
 export default async function SolutionsPage() {
   const [catalog, settings] = await Promise.all([getCatalog(), getSiteSettings()]);

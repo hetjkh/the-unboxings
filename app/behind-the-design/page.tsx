@@ -5,11 +5,13 @@ import Header from "../components/Header";
 import DeferredHomeMotion from "../components/DeferredHomeMotion";
 import { getBehindTheDesignContent } from "@/lib/cms/behind-the-design";
 import FormattedText from "../components/FormattedText";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Behind the Design | The Unboxing",
   description: "See how The Unboxing turns an initial idea into a considered, beautifully made experience.",
-};
+  path: "/behind-the-design",
+});
 
 export const revalidate = 60;
 

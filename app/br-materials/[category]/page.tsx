@@ -8,6 +8,7 @@ import CollectionImagePreload from "../../components/CollectionImagePreload";
 import { getBrCatalog, getBrCategoryBySlug } from "@/lib/cms/br-queries";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { pageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import FormattedText from "../../components/FormattedText";
 
@@ -20,9 +21,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const category = await getBrCategoryBySlug((await params).category);
-  return category
-    ? { title: `${plainTextFromRich(category.name)} | By Materials | The Unboxing`, description: category.description }
-    : {};
+  if (!category) return {};
+  return pageMetadata({
+    title: `${plainTextFromRich(category.name)} | By Materials | The Unboxing`,
+    description: plainTextFromRich(category.description),
+    path: `/br-materials/${category.slug}`,
+    image: category.image,
+  });
 }
 
 export default async function BrMaterialCategoryPage({ params }: { params: Promise<{ category: string }> }) {

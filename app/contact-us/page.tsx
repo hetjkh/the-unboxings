@@ -2,12 +2,14 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import StartProjectForm from "../components/StartProjectForm";
 import PhoneContactLink, { PHONE_WHATSAPP } from "../components/PhoneContactLink";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us | The Unboxing — Corporate Gifts UAE",
   description:
     "Get in touch with The Unboxing team for corporate gifting, branded merchandise, and bulk orders.",
-};
+  path: "/contact-us",
+});
 
 const contactMethods = [
   {

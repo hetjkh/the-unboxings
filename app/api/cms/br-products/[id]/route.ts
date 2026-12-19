@@ -3,6 +3,7 @@ import { requireAuth } from "@/lib/cms/auth";
 import { getCollection, jsonError, mapDoc, revalidateBrCatalog } from "@/lib/cms/api";
 import { toObjectId } from "@/lib/cms/serialize";
 import type { BrProductInput } from "@/lib/cms/types";
+import { isValidSlug, normalizeIncomingCategorySlug } from "@/lib/cms/slugs";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -13,9 +14,15 @@ export async function PUT(request: Request, context: RouteContext) {
     const body = (await request.json()) as Partial<BrProductInput>;
     const collection = await getCollection("brProducts");
 
+    const categorySlug =
+      body.categorySlug !== undefined ? normalizeIncomingCategorySlug(body.categorySlug) : undefined;
+    if (categorySlug !== undefined && !isValidSlug(categorySlug)) {
+      return jsonError("Category slug is invalid");
+    }
+
     const update = {
       ...(body.name !== undefined ? { name: body.name.trim() } : {}),
-      ...(body.categorySlug !== undefined ? { categorySlug: body.categorySlug.trim() } : {}),
+      ...(categorySlug !== undefined ? { categorySlug } : {}),
       ...(body.image !== undefined ? { image: body.image.trim() } : {}),
       ...(body.description !== undefined ? { description: body.description.trim() } : {}),
       ...(body.sortOrder !== undefined ? { sortOrder: Number(body.sortOrder) } : {}),

@@ -7,6 +7,7 @@ import Footer from "../../components/Footer";
 import DeferredHomeMotion from "../../components/DeferredHomeMotion";
 import { getBrandStories, getBrandStoryBySlug } from "@/lib/cms/content";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { pageMetadata } from "@/lib/seo";
 import FormattedText from "../../components/FormattedText";
 
 export const revalidate = 60;
@@ -50,10 +51,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = await getBrandStoryBySlug(slug);
   if (!story) return { title: "Brand Story | The Unboxing" };
-  return {
+  return pageMetadata({
     title: `${plainTextFromRich(story.title)} | The Unboxing`,
-    description: story.challenge,
-  };
+    description: plainTextFromRich(story.challenge),
+    path: `/brand-stories/${story.slug}`,
+    image: story.image,
+  });
 }
 
 export default async function BrandStoryPage({

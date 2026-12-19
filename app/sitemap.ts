@@ -3,6 +3,7 @@ import { getCatalog } from "@/lib/cms/queries";
 import { getBrCatalog } from "@/lib/cms/br-queries";
 import { getBrandStories, getResources } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/seo";
+import { isValidSlug } from "@/lib/cms/slugs";
 
 const STATIC_ROUTES: Array<{
   path: string;
@@ -48,33 +49,48 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getResources(),
     ]);
 
-    const categoryEntries: MetadataRoute.Sitemap = catalog.categories.map((category) => ({
-      url: absoluteUrl(`/products/${category.slug}`),
-      lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
+    const productCategorySlugs = new Set(
+      catalog.categories.filter((category) => isValidSlug(category.slug)).map((category) => category.slug),
+    );
+    const brCategorySlugs = new Set(
+      brCatalog.categories.filter((category) => isValidSlug(category.slug)).map((category) => category.slug),
+    );
 
-    const productEntries: MetadataRoute.Sitemap = catalog.products.map((product) => ({
-      url: absoluteUrl(`/products/${product.categorySlug}/${product._id}`),
-      lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    const categoryEntries: MetadataRoute.Sitemap = catalog.categories
+      .filter((category) => isValidSlug(category.slug))
+      .map((category) => ({
+        url: absoluteUrl(`/products/${category.slug}`),
+        lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.85,
+      }));
 
-    const brCategoryEntries: MetadataRoute.Sitemap = brCatalog.categories.map((category) => ({
-      url: absoluteUrl(`/br-materials/${category.slug}`),
-      lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
+    const productEntries: MetadataRoute.Sitemap = catalog.products
+      .filter((product) => isValidSlug(product.categorySlug) && productCategorySlugs.has(product.categorySlug))
+      .map((product) => ({
+        url: absoluteUrl(`/products/${product.categorySlug}/${product._id}`),
+        lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }));
 
-    const brProductEntries: MetadataRoute.Sitemap = brCatalog.products.map((product) => ({
-      url: absoluteUrl(`/br-materials/${product.categorySlug}/${product._id}`),
-      lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    }));
+    const brCategoryEntries: MetadataRoute.Sitemap = brCatalog.categories
+      .filter((category) => isValidSlug(category.slug))
+      .map((category) => ({
+        url: absoluteUrl(`/br-materials/${category.slug}`),
+        lastModified: category.updatedAt ? new Date(category.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }));
+
+    const brProductEntries: MetadataRoute.Sitemap = brCatalog.products
+      .filter((product) => isValidSlug(product.categorySlug) && brCategorySlugs.has(product.categorySlug))
+      .map((product) => ({
+        url: absoluteUrl(`/br-materials/${product.categorySlug}/${product._id}`),
+        lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.75,
+      }));
 
     const storyEntries: MetadataRoute.Sitemap = brandStories.map((story) => ({
       url: absoluteUrl(`/brand-stories/${story.slug}`),

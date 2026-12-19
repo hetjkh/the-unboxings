@@ -3,8 +3,16 @@ import Footer from "../components/Footer";
 import ProductGrid from "../components/ProductGrid";
 import CollectionImagePreload from "../components/CollectionImagePreload";
 import { getCatalog } from "@/lib/cms/queries";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export const metadata = pageMetadata({
+  title: "All Products | Corporate Gifts & Branded Merchandise | The Unboxing",
+  description:
+    "Browse customizable corporate gifts, branded merchandise, drinkware, awards, apparel and packaging from The Unboxing in the UAE.",
+  path: "/products",
+});
 
 export default async function ProductsPage() {
   const catalog = await getCatalog();

@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
+
 /**
  * Canonical site URL for sitemap, robots, Open Graph, etc.
- * Set NEXT_PUBLIC_SITE_URL in production (e.g. https://theunboxing.ae).
+ * Set NEXT_PUBLIC_SITE_URL in production (e.g. https://www.theunboxing.ae).
  */
 export function getSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
@@ -19,4 +21,47 @@ export function absoluteUrl(path = "/"): string {
   const base = getSiteUrl();
   if (!path || path === "/") return base;
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+const DEFAULT_OG_IMAGE = {
+  url: "/ioc.png",
+  alt: "The Unboxing",
+};
+
+type PageMetadataInput = {
+  title: string;
+  description: string;
+  path: string;
+  image?: string | { url: string; alt?: string; width?: number; height?: number };
+  robots?: Metadata["robots"];
+};
+
+/** Per-page title, description, canonical, Open Graph and Twitter tags. */
+export function pageMetadata({ title, description, path, image, robots }: PageMetadataInput): Metadata {
+  const canonical = !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  const ogImage =
+    typeof image === "string"
+      ? { url: image, alt: title }
+      : image
+        ? { alt: title, ...image }
+        : DEFAULT_OG_IMAGE;
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage.url],
+    },
+    ...(robots ? { robots } : {}),
+  };
 }

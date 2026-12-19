@@ -9,6 +9,7 @@ import { plainTextFromRich } from "@/lib/cms/rich-text";
 import type { ResourceBlock } from "@/lib/cms/content-types";
 import FormattedText from "../../components/FormattedText";
 import { PLACEHOLDER_IMAGE } from "@/lib/cms/placeholders";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -23,9 +24,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const article = await getResourceBySlug((await params).slug);
-  return article
-    ? { title: `${plainTextFromRich(article.title)} | The Unboxing`, description: article.description }
-    : {};
+  if (!article) return {};
+  return pageMetadata({
+    title: `${plainTextFromRich(article.title)} | The Unboxing`,
+    description: plainTextFromRich(article.description),
+    path: `/resources/${article.slug}`,
+    image: article.images[0]?.src,
+  });
 }
 
 function BodyBlock({ block }: { block: ResourceBlock }) {

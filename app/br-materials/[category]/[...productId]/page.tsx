@@ -8,6 +8,7 @@ import FormattedText from "../../../components/FormattedText";
 import CmsImage from "../../../components/CmsImage";
 import { getBrCatalog, getBrProductById } from "@/lib/cms/br-queries";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -45,10 +46,12 @@ export async function generateMetadata({
   const { productId } = await params;
   const product = await getBrProductById(resolveProductId(productId));
   if (!product) return { title: "By Materials | The Unboxing" };
-  return {
+  return pageMetadata({
     title: `${plainTextFromRich(product.name)} | By Materials | The Unboxing`,
     description: plainTextFromRich(product.description),
-  };
+    path: `/br-materials/${product.categorySlug}/${product._id}`,
+    image: product.image,
+  });
 }
 
 export default async function BrMaterialProductPage({

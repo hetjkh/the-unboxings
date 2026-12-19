@@ -6,6 +6,7 @@ import { serializeDoc } from "./serialize";
 import { slugify } from "./rich-text";
 import type { BrCatalogData, BrCategory, BrProduct } from "./types";
 import { BR_CATALOG_CACHE_TAG, CMS_CACHE_REVALIDATE_SECONDS } from "./cache-tags";
+import { repairProductCategorySlugs } from "./slugs";
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -64,9 +65,12 @@ async function loadBrCatalogFromSource(): Promise<BrCatalogData> {
         : db.collection("brProducts").find().sort({ sortOrder: 1, name: 1 }).toArray(),
     ]);
 
+    const serializedCategories = categories.map((doc) => serializeDoc(doc) as unknown as BrCategory);
+    const serializedProducts = products.map((doc) => serializeDoc(doc) as unknown as BrProduct);
+
     return {
-      categories: categories.map((doc) => serializeDoc(doc) as unknown as BrCategory),
-      products: products.map((doc) => serializeDoc(doc) as unknown as BrProduct),
+      categories: serializedCategories,
+      products: await repairProductCategorySlugs("brProducts", serializedProducts, serializedCategories),
     };
   } catch {
     return staticBrCatalog();

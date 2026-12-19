@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About Us | The Unboxing — Corporate Gifts & Branded Merchandise UAE",
   description:
     "We don't start with a catalogue. We start with your story. Custom corporate gifts, branded merchandise and packaging experiences from The Unboxing.",
-};
+  path: "/about",
+});
 
 const differentiators = [
   {

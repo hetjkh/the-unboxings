@@ -8,6 +8,7 @@ import { productCategories, products as staticProducts } from "../../app/data/pr
 import { serializeDoc } from "./serialize";
 import type { CatalogData, Category, PageHero, Product, Solution } from "./types";
 import { CATALOG_CACHE_TAG, CMS_CACHE_REVALIDATE_SECONDS } from "./cache-tags";
+import { repairProductCategorySlugs } from "./slugs";
 
 export { CATALOG_CACHE_TAG, CONTENT_CACHE_TAG } from "./cache-tags";
 
@@ -173,9 +174,12 @@ async function loadCatalogFromSource(): Promise<CatalogData> {
       db.collection("pageHeroes").find().sort({ pageKey: 1 }).toArray(),
     ]);
 
+    const serializedCategories = categories.map((doc) => serializeDoc(doc) as unknown as Category);
+    const serializedProducts = products.map((doc) => serializeDoc(doc) as unknown as Product);
+
     return {
-      categories: categories.map((doc) => serializeDoc(doc) as unknown as Category),
-      products: products.map((doc) => serializeDoc(doc) as unknown as Product),
+      categories: serializedCategories,
+      products: await repairProductCategorySlugs("products", serializedProducts, serializedCategories),
       solutions: solutions.map((doc) => serializeDoc(doc) as unknown as Solution),
       pageHeroes: pageHeroes.map((doc) => serializeDoc(doc) as unknown as PageHero),
     };

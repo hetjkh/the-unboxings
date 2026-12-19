@@ -6,11 +6,13 @@ import Header from "../components/Header";
 import DeferredHomeMotion from "../components/DeferredHomeMotion";
 import { getBrandStories } from "@/lib/cms/content";
 import FormattedText from "../components/FormattedText";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Brand Stories | The Unboxing",
   description: "Explore how insights become ideas, designs and memorable brand experiences.",
-};
+  path: "/inspiration-gallery",
+});
 
 export const revalidate = 60;
 

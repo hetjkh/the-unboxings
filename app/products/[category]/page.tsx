@@ -9,6 +9,7 @@ import CollectionImagePreload from "../../components/CollectionImagePreload";
 import { getCategoryBySlug, getCatalog } from "@/lib/cms/queries";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { pageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import FormattedText from "../../components/FormattedText";
 
@@ -21,7 +22,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const category = await getCategoryBySlug((await params).category);
-  return category ? { title: `${plainTextFromRich(category.name)} | The Unboxing`, description: category.description } : {};
+  if (!category) return {};
+  return pageMetadata({
+    title: `${plainTextFromRich(category.name)} | The Unboxing`,
+    description: plainTextFromRich(category.description),
+    path: `/products/${category.slug}`,
+    image: category.image,
+  });
 }
 
 export default async function ProductCategoryPage({ params }: { params: Promise<{ category: string }> }) {

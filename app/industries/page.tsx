@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries | The Unboxing",
   description: "Branded merchandise and gifting experiences shaped around your industry.",
-};
+  path: "/industries",
+});
 
 const industries = [
   {

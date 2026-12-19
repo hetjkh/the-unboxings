@@ -6,12 +6,14 @@ import Footer from "../components/Footer";
 import { getResources } from "@/lib/cms/content";
 import FormattedText from "../components/FormattedText";
 import { PLACEHOLDER_IMAGE } from "@/lib/cms/placeholders";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Unboxing Journal | The Unboxing",
   description:
     "Gifting inspiration, industry trends, and practical guides to help you create impactful branded experiences for your team and clients.",
-};
+  path: "/resources",
+});
 
 export const revalidate = 60;
 
