@@ -80,6 +80,7 @@ const nextConfig: NextConfig = {
       { source: "/handbags", destination: "/products", permanent: true },
       { source: "/gifts/graduation", destination: "/products", permanent: true },
       { source: "/product-catalogue", destination: "/catalogue", permanent: true },
+      { source: "/request-a-quote", destination: "/contact-us", permanent: true },
     ];
   },
 };

@@ -24,7 +24,8 @@ const STATIC_ROUTES: Array<{
   { path: "/inspiration-gallery", changeFrequency: "weekly", priority: 0.7 },
   { path: "/case-studies", changeFrequency: "weekly", priority: 0.7 },
   { path: "/resources", changeFrequency: "weekly", priority: 0.75 },
-  { path: "/request-a-quote", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/catalogue", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/catalogue/luxury", changeFrequency: "monthly", priority: 0.75 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];
