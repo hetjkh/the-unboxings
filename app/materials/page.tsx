@@ -6,8 +6,9 @@ import DeferredHomeMotion from "../components/DeferredHomeMotion";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Material Library | The Unboxing",
-  description: "Explore the materials, finishes and product applications available for custom brand experiences.",
+  title: "Luxury Corporate Gift Materials & Finishes Library UAE | The Unboxing",
+  description:
+    "Explore marble, crystal, leather, walnut, brass, acrylic, and sustainable materials for bespoke corporate gifts and executive packaging in Dubai & the UAE.",
   path: "/materials",
 });
 

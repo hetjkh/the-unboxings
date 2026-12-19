@@ -8,6 +8,8 @@ import DeferredHomeMotion from "../../components/DeferredHomeMotion";
 import { getBrandStories, getBrandStoryBySlug } from "@/lib/cms/content";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
 import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
+import JsonLd from "../../components/JsonLd";
 import FormattedText from "../../components/FormattedText";
 
 export const revalidate = 60;
@@ -52,10 +54,13 @@ export async function generateMetadata({
   const story = await getBrandStoryBySlug(slug);
   if (!story) return { title: "Brand Story | The Unboxing" };
   return pageMetadata({
-    title: `${plainTextFromRich(story.title)} | The Unboxing`,
+    title: `${plainTextFromRich(story.title)} | Brand Story | The Unboxing UAE`,
     description: plainTextFromRich(story.challenge),
     path: `/brand-stories/${story.slug}`,
     image: story.image,
+    type: "article",
+    publishedTime: story.createdAt,
+    modifiedTime: story.updatedAt,
   });
 }
 
@@ -75,6 +80,24 @@ export default async function BrandStoryPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          articleJsonLd({
+            title: plainTextFromRich(story.title),
+            description: plainTextFromRich(story.challenge),
+            image: story.image,
+            path: `/brand-stories/${story.slug}`,
+            section: "Brand Stories",
+            datePublished: story.createdAt,
+            dateModified: story.updatedAt,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Brand Stories", path: "/inspiration-gallery" },
+            { name: plainTextFromRich(story.title), path: `/brand-stories/${story.slug}` },
+          ]),
+        ]}
+      />
       <Header />
       <main className="bg-white">
         <DeferredHomeMotion>

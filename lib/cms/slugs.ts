@@ -100,3 +100,80 @@ export async function repairProductCategorySlugs<T extends ProductLike>(
   }
   return withResolvedCategorySlugs(products, categories);
 }
+
+type NamedProductLike = {
+  _id: string;
+  name: string;
+  categorySlug: string;
+};
+
+/**
+ * Deterministic human-readable slug per product within its category.
+ * Duplicate product names inside the same category receive `-2`, `-3`, etc.
+ */
+export function buildProductSlugMap<T extends NamedProductLike>(products: readonly T[]): Map<string, string> {
+  const byCategoryUsed = new Map<string, Set<string>>();
+  const slugMap = new Map<string, string>();
+
+  for (const product of products) {
+    const used = byCategoryUsed.get(product.categorySlug) ?? new Set<string>();
+    byCategoryUsed.set(product.categorySlug, used);
+
+    const base = slugify(plainTextFromRich(product.name)) || "item";
+    let candidate = base;
+    let suffix = 2;
+    while (used.has(candidate)) {
+      candidate = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    used.add(candidate);
+    slugMap.set(product._id, candidate);
+  }
+
+  return slugMap;
+}
+
+export function getProductSlug<T extends NamedProductLike>(
+  product: T,
+  allProducts: readonly T[],
+): string {
+  return buildProductSlugMap(allProducts).get(product._id) ?? slugify(plainTextFromRich(product.name)) ?? product._id;
+}
+
+export function resolveProductByRouteSegment<T extends NamedProductLike>(
+  products: readonly T[],
+  categorySlug: string,
+  rawSegment: string,
+): { product: T; canonicalSlug: string; isLegacyId: boolean } | null {
+  let decoded = rawSegment;
+  try {
+    decoded = decodeURIComponent(rawSegment);
+  } catch {
+    // Keep raw segment if malformed percent-encoding.
+  }
+
+  const slugMap = buildProductSlugMap(products);
+
+  // 1. Canonical slug match inside the requested category.
+  for (const product of products) {
+    if (product.categorySlug !== categorySlug) continue;
+    const canonicalSlug = slugMap.get(product._id);
+    if (canonicalSlug && (canonicalSlug === rawSegment || canonicalSlug === decoded)) {
+      return { product, canonicalSlug, isLegacyId: false };
+    }
+  }
+
+  // 2. Legacy `_id` match (triggers a 308 permanent redirect to canonical slug).
+  for (const product of products) {
+    if (product._id === rawSegment || product._id === decoded) {
+      const canonicalSlug = slugMap.get(product._id) ?? product._id;
+      return {
+        product,
+        canonicalSlug,
+        isLegacyId: canonicalSlug !== decoded || product.categorySlug !== categorySlug,
+      };
+    }
+  }
+
+  return null;
+}

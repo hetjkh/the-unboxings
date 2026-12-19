@@ -9,9 +9,9 @@ import { PLACEHOLDER_IMAGE } from "@/lib/cms/placeholders";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "The Unboxing Journal | The Unboxing",
+  title: "Corporate Gifting Guides & UAE Insights | The Unboxing Journal",
   description:
-    "Gifting inspiration, industry trends, and practical guides to help you create impactful branded experiences for your team and clients.",
+    "Luxury corporate gifting guides, Dubai & UAE market trends, employee onboarding ideas, and bespoke packaging insights from The Unboxing Journal.",
   path: "/resources",
 });
 

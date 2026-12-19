@@ -3,7 +3,7 @@ import { getCatalog } from "@/lib/cms/queries";
 import { getBrCatalog } from "@/lib/cms/br-queries";
 import { getBrandStories, getResources } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/seo";
-import { isValidSlug } from "@/lib/cms/slugs";
+import { buildProductSlugMap, isValidSlug } from "@/lib/cms/slugs";
 
 const STATIC_ROUTES: Array<{
   path: string;
@@ -66,10 +66,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.85,
       }));
 
+    const productSlugMap = buildProductSlugMap(catalog.products);
     const productEntries: MetadataRoute.Sitemap = catalog.products
       .filter((product) => isValidSlug(product.categorySlug) && productCategorySlugs.has(product.categorySlug))
       .map((product) => ({
-        url: absoluteUrl(`/products/${product.categorySlug}/${product._id}`),
+        url: absoluteUrl(
+          `/products/${product.categorySlug}/${productSlugMap.get(product._id) ?? product._id}`,
+        ),
         lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
         changeFrequency: "weekly",
         priority: 0.8,
@@ -84,10 +87,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       }));
 
+    const brProductSlugMap = buildProductSlugMap(brCatalog.products);
     const brProductEntries: MetadataRoute.Sitemap = brCatalog.products
       .filter((product) => isValidSlug(product.categorySlug) && brCategorySlugs.has(product.categorySlug))
       .map((product) => ({
-        url: absoluteUrl(`/br-materials/${product.categorySlug}/${product._id}`),
+        url: absoluteUrl(
+          `/br-materials/${product.categorySlug}/${brProductSlugMap.get(product._id) ?? product._id}`,
+        ),
         lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
         changeFrequency: "weekly",
         priority: 0.75,

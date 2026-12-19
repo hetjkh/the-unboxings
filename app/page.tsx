@@ -11,20 +11,24 @@ import FaqSection from "./components/FaqSection";
 import StartProjectSection from "./components/StartProjectSection";
 import Footer from "./components/Footer";
 import DeferredHomeMotion from "./components/DeferredHomeMotion";
+import JsonLd from "./components/JsonLd";
+import { homeFaqs } from "./data/faqs";
 import { pageMetadata } from "@/lib/seo";
+import { faqPageJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 60;
 
 export const metadata = pageMetadata({
-  title: "The Unboxing | Corporate Gifts & Branded Merchandise UAE",
+  title: "The Unboxing | Luxury Corporate Gifts & Branded Merchandise Dubai & UAE",
   description:
-    "Premium corporate gifting, employee welcome kits, branded merchandise and packaging solutions. UAE-based. Custom branding. Bulk orders.",
+    "Luxury corporate gifting, bespoke executive gift sets, employee welcome kits, branded merchandise and custom packaging in Dubai, Abu Dhabi & the UAE.",
   path: "/",
 });
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqPageJsonLd(homeFaqs)} />
       <Header overlay />
       <main>
         <DeferredHomeMotion>

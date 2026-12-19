@@ -5,8 +5,9 @@ import Header from "../components/Header";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Industries | The Unboxing",
-  description: "Branded merchandise and gifting experiences shaped around your industry.",
+  title: "Corporate Gifting by Industry in Dubai & UAE | The Unboxing",
+  description:
+    "Bespoke corporate gifts, luxury welcome kits, and branded merchandise tailored for real estate, hospitality, banking, aviation, healthcare, and government in the UAE.",
   path: "/industries",
 });
 

@@ -32,7 +32,7 @@ export default function CataloguePage() {
       <a className={styles.skip} href="#collection">Skip to collection</a>
       <header className={styles.header}>
         <Link href="/" className={styles.wordmark} aria-label="The Unboxing home">THE UNBOXING<span>GIFTING, CONSIDERED.</span></Link>
-        <nav aria-label="Catalogue navigation"><a href="#inside">Inside the collection</a><Link href="/request-a-quote">Start a project <Arrow /></Link></nav>
+        <nav aria-label="Catalogue navigation"><a href="#inside">Inside the collection</a><Link href="/contact-us">Start a project <Arrow /></Link></nav>
       </header>
       <main id="collection">
         <section className={styles.hero} aria-labelledby="catalogue-title">
@@ -58,7 +58,7 @@ export default function CataloguePage() {
         </section>
         <section className={styles.downloadSection} aria-labelledby="download-title"><p className={styles.eyebrow}>Yours to explore. Yours to share.</p><h2 id="download-title">A little inspiration.<br /><em>A lasting impression.</em></h2><p>Keep the full collection close. Download the catalogue<br className={styles.desktopBreak} /> and discover the possibilities for your next brief.</p><a href={pdf} download className={styles.lightButton}>Download the 2026 catalogue <Arrow down /></a><small>22 PAGES · PDF · NO SIGN-UP REQUIRED</small></section>
       </main>
-      <footer className={styles.footer}><Link href="/" className={styles.wordmark}>THE UNBOXING<span>UAE-BASED · WORLDWIDE DELIVERY</span></Link><div><p>Let’s create something worth remembering.</p><a href="mailto:hello@theunboxing.ae">hello@theunboxing.ae <Arrow /></a></div><Link href="/request-a-quote" className={styles.textLink}>Start your brief <Arrow /></Link></footer>
+      <footer className={styles.footer}><Link href="/" className={styles.wordmark}>THE UNBOXING<span>UAE-BASED · WORLDWIDE DELIVERY</span></Link><div><p>Let’s create something worth remembering.</p><a href="mailto:hello@theunboxing.ae">hello@theunboxing.ae <Arrow /></a></div><Link href="/contact-us" className={styles.textLink}>Start your brief <Arrow /></Link></footer>
     </div>
   );
 }

@@ -8,8 +8,9 @@ import FormattedText from "../components/FormattedText";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Behind the Design | The Unboxing",
-  description: "See how The Unboxing turns an initial idea into a considered, beautifully made experience.",
+  title: "Bespoke Corporate Gift Design Process Dubai & UAE | The Unboxing",
+  description:
+    "Discover how The Unboxing takes custom corporate gifts in Dubai from concept sketch and material selection to 3D prototyping, packaging, and delivery.",
   path: "/behind-the-design",
 });
 

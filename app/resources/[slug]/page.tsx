@@ -4,14 +4,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
 import { getResourceBySlug, getResources } from "@/lib/cms/content";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
 import type { ResourceBlock } from "@/lib/cms/content-types";
 import FormattedText from "../../components/FormattedText";
 import { PLACEHOLDER_IMAGE } from "@/lib/cms/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 60;
+
+function formatEditorialDate(iso?: string): string | null {
+  if (!iso) return null;
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Intl.DateTimeFormat("en-AE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(parsed);
+}
 
 export async function generateStaticParams() {
   const resources = await getResources();
@@ -30,6 +43,9 @@ export async function generateMetadata({
     description: plainTextFromRich(article.description),
     path: `/resources/${article.slug}`,
     image: article.images[0]?.src,
+    type: "article",
+    publishedTime: article.createdAt,
+    modifiedTime: article.updatedAt,
   });
 }
 
@@ -73,18 +89,43 @@ export default async function ResourceArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = await getResourceBySlug(slug);
+  const [article, allArticles] = await Promise.all([getResourceBySlug(slug), getResources()]);
 
   if (!article) notFound();
 
-  const cover = article.images[0] ?? { src: PLACEHOLDER_IMAGE, alt: plainTextFromRich(article.title) };
+  const title = plainTextFromRich(article.title);
+  const description = plainTextFromRich(article.description);
+  const cover = article.images[0] ?? { src: PLACEHOLDER_IMAGE, alt: title };
   const gallery = article.images.slice(1);
   const firstHeadingIndex = article.body.findIndex((block) => block.type === "heading");
   const intro = firstHeadingIndex === -1 ? article.body.slice(0, 3) : article.body.slice(0, firstHeadingIndex);
   const rest = firstHeadingIndex === -1 ? article.body.slice(3) : article.body.slice(firstHeadingIndex);
+  const displayDate = formatEditorialDate(article.updatedAt || article.createdAt);
+  const relatedArticles = [
+    ...allArticles.filter((item) => item.slug !== article.slug && item.category === article.category),
+    ...allArticles.filter((item) => item.slug !== article.slug && item.category !== article.category),
+  ].slice(0, 3);
 
   return (
     <>
+      <JsonLd
+        data={[
+          articleJsonLd({
+            title,
+            description,
+            image: cover.src,
+            path: `/resources/${article.slug}`,
+            section: article.category,
+            datePublished: article.createdAt,
+            dateModified: article.updatedAt,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "The Unboxing Journal", path: "/resources" },
+            { name: title, path: `/resources/${article.slug}` },
+          ]),
+        ]}
+      />
       <Header />
       <main className="bg-white">
         <article>
@@ -107,6 +148,14 @@ export default async function ResourceArticlePage({
                   <span>{article.category}</span>
                   <span className="h-px w-6 bg-white/25" aria-hidden="true" />
                   <span>{article.readTime}</span>
+                  {displayDate ? (
+                    <>
+                      <span className="h-px w-6 bg-white/25" aria-hidden="true" />
+                      <time dateTime={article.updatedAt || article.createdAt}>{displayDate}</time>
+                    </>
+                  ) : null}
+                  <span className="h-px w-6 bg-white/25" aria-hidden="true" />
+                  <span>By The Unboxing Editorial Team</span>
                 </div>
                 <h1
                   id="article-title"
@@ -170,18 +219,74 @@ export default async function ResourceArticlePage({
                   Have an occasion, budget or idea in mind?
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-6">
-                  <a
+                  <Link
                     href="/contact-us"
                     className="inline-flex h-12 items-center justify-center bg-black px-8 text-xs font-bold tracking-[0.04em] text-white uppercase no-underline"
                   >
                     Start a Conversation
-                  </a>
+                  </Link>
                   <Link href="/resources" className="text-xs text-black/50 underline underline-offset-4">
                     Back to The Unboxing Journal
                   </Link>
                 </div>
               </div>
             </div>
+
+            {relatedArticles.length > 0 ? (
+              <div className="mx-auto mt-20 max-w-[1440px] border-t border-black/15 pt-12">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="m-0 text-[10px] font-medium tracking-[0.2em] text-black/40 uppercase">
+                      Continue reading
+                    </p>
+                    <h2 className="m-0 mt-3 text-2xl font-light tracking-[-0.04em] text-black uppercase md:text-3xl">
+                      Related Guides
+                    </h2>
+                  </div>
+                  <Link
+                    href="/resources"
+                    className="text-[11px] font-bold tracking-[0.08em] text-black uppercase no-underline"
+                  >
+                    All articles →
+                  </Link>
+                </div>
+
+                <div className="mt-8 grid gap-6 md:grid-cols-3">
+                  {relatedArticles.map((related) => {
+                    const relatedTitle = plainTextFromRich(related.title);
+                    const relatedCover = related.images[0] ?? { src: PLACEHOLDER_IMAGE, alt: relatedTitle };
+                    return (
+                      <Link
+                        key={related.slug}
+                        href={`/resources/${related.slug}`}
+                        className="group flex flex-col border border-black/10 text-black no-underline"
+                      >
+                        <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f5f5]">
+                          <Image
+                            src={relatedCover.src}
+                            alt={relatedCover.alt || relatedTitle}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col p-5">
+                          <p className="m-0 text-[10px] font-medium tracking-[0.14em] text-black/40 uppercase">
+                            {related.category} · {related.readTime}
+                          </p>
+                          <h3 className="m-0 mt-3 text-base leading-6 font-medium tracking-[-0.02em] text-black uppercase">
+                            <FormattedText html={related.title} />
+                          </h3>
+                          <p className="m-0 mt-2 line-clamp-2 text-xs leading-5 text-black/55">
+                            <FormattedText html={related.description} />
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
           </section>
         </article>
       </main>

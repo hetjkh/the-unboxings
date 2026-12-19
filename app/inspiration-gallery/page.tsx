@@ -9,8 +9,9 @@ import FormattedText from "../components/FormattedText";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Brand Stories | The Unboxing",
-  description: "Explore how insights become ideas, designs and memorable brand experiences.",
+  title: "Bespoke Corporate Gifting Brand Stories Dubai & UAE | The Unboxing",
+  description:
+    "Explore signature luxury corporate gifting projects, real estate handover boxes, and custom executive pieces crafted by The Unboxing in Dubai & the UAE.",
   path: "/inspiration-gallery",
 });
 

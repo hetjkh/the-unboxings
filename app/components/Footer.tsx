@@ -4,8 +4,10 @@ import LegalConsentCheckbox from "./LegalConsentCheckbox";
 
 const quickLinks = [
   { label: "2026 Catalogue", href: "/catalogue" },
+  { label: "Luxury Catalogue", href: "/catalogue/luxury" },
   { label: "Products", href: "/products" },
   { label: "Gift by Industry", href: "/industries" },
+  { label: "Shop by Occasion", href: "/occasions" },
   { label: "Solutions", href: "/solutions" },
   { label: "By Materials", href: "/br-materials" },
   { label: "Material Library", href: "/materials" },
@@ -17,6 +19,7 @@ const quickLinks = [
 const companyLinks = [
   { label: "About The Unboxing", href: "/about" },
   { label: "Our Process", href: "/about#process" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Signature Projects", href: "/inspiration-gallery" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact-us" },
@@ -50,13 +53,13 @@ function FooterLinks({ links }: { links: { label: string; href: string }[] }) {
     <ul className="m-0 list-none p-0 md:space-y-3">
       {links.map((link) => (
         <li key={link.label}>
-          <a
+          <Link
             href={link.href}
             className="group inline-flex min-h-11 items-center gap-2 text-xs leading-5 text-white/55 no-underline hover:text-white md:min-h-0"
           >
             <span className="h-px w-0 bg-white transition-all duration-300 group-hover:w-4" aria-hidden="true" />
             {link.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

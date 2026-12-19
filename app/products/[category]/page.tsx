@@ -6,10 +6,19 @@ import Header from "../../components/Header";
 import ProductGrid from "../../components/ProductGrid";
 import CmsImage from "../../components/CmsImage";
 import CollectionImagePreload from "../../components/CollectionImagePreload";
+import FaqAccordion from "../../components/FaqAccordion";
+import JsonLd from "../../components/JsonLd";
 import { getCategoryBySlug, getCatalog } from "@/lib/cms/queries";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap } from "@/lib/cms/slugs";
 import { pageMetadata } from "@/lib/seo";
+import { getCategorySeoCopy } from "@/lib/seo-content";
+import {
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  faqPageJsonLd,
+} from "@/lib/structured-data";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import FormattedText from "../../components/FormattedText";
 
@@ -23,9 +32,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const category = await getCategoryBySlug((await params).category);
   if (!category) return {};
+  const categoryName = plainTextFromRich(category.name);
   return pageMetadata({
-    title: `${plainTextFromRich(category.name)} | The Unboxing`,
-    description: plainTextFromRich(category.description),
+    title: `${categoryName} Corporate Gifts in Dubai & UAE | The Unboxing`,
+    description: `${plainTextFromRich(category.description)} Custom branding, luxury packaging & UAE-wide delivery by The Unboxing.`,
     path: `/products/${category.slug}`,
     image: category.image,
   });
@@ -38,6 +48,10 @@ export default async function ProductCategoryPage({ params }: { params: Promise<
   if (!category) notFound();
 
   const categoryProducts = catalog.products.filter((product) => product.categorySlug === category.slug);
+  const categoryName = plainTextFromRich(category.name);
+  const categoryDescription = plainTextFromRich(category.description);
+  const seoCopy = getCategorySeoCopy(category.slug, categoryName);
+  const slugMap = buildProductSlugMap(categoryProducts);
   const containHeaderImage = category.headerImageFit === "contain";
   const tallHeader = category.slug === "luxury-writing";
   const headerClassName = tallHeader
@@ -52,6 +66,26 @@ export default async function ProductCategoryPage({ params }: { params: Promise<
 
   return (
     <>
+      <JsonLd
+        data={[
+          collectionPageJsonLd({
+            name: `${categoryName} Corporate Gifts UAE`,
+            description: categoryDescription,
+            path: `/products/${category.slug}`,
+            items: categoryProducts.map((product) => ({
+              name: plainTextFromRich(product.name),
+              path: `/products/${product.categorySlug}/${slugMap.get(product._id) ?? product._id}`,
+              image: product.image,
+            })),
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: categoryName, path: `/products/${category.slug}` },
+          ]),
+          faqPageJsonLd(seoCopy.faqs),
+        ]}
+      />
       <CollectionImagePreload urls={preloadUrls} waitFor={1} />
       <Header />
       <main className="bg-white">
@@ -115,6 +149,49 @@ export default async function ProductCategoryPage({ params }: { params: Promise<
             </a>
           </section>
         )}
+
+        <section
+          aria-labelledby="category-seo-heading"
+          className="border-t border-black/15 bg-[#f1f0ec] px-5 py-16 text-black sm:px-8 md:px-16 md:py-24"
+        >
+          <div className="mx-auto max-w-[1440px]">
+            <div className="grid gap-8 border-t border-black pt-7 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
+              <div>
+                <p className="m-0 text-[10px] font-medium tracking-[0.2em] text-black/40 uppercase">
+                  Curated for Dubai &amp; the UAE
+                </p>
+                <h2
+                  id="category-seo-heading"
+                  className="m-0 mt-4 text-2xl leading-[1.08] font-light tracking-[-0.04em] uppercase md:text-4xl"
+                >
+                  {seoCopy.heading}
+                </h2>
+              </div>
+              <div className="space-y-4 text-sm leading-7 text-black/65">
+                {seoCopy.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)} className="m-0">
+                    {paragraph}
+                  </p>
+                ))}
+                <div className="pt-2">
+                  <Link
+                    href="/contact-us#start-project"
+                    className="inline-flex items-center gap-3 border-b border-black pb-2 text-[10px] font-bold tracking-[0.12em] text-black uppercase no-underline"
+                  >
+                    Request a tailored proposal <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-14">
+              <p className="m-0 text-[10px] font-medium tracking-[0.2em] text-black/40 uppercase">
+                Frequently asked questions
+              </p>
+              <FaqAccordion items={seoCopy.faqs} className="mt-5 bg-white px-5 sm:px-8 md:px-10" />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

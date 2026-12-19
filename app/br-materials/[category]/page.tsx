@@ -5,10 +5,13 @@ import Header from "../../components/Header";
 import ProductGrid from "../../components/ProductGrid";
 import CmsImage from "../../components/CmsImage";
 import CollectionImagePreload from "../../components/CollectionImagePreload";
+import JsonLd from "../../components/JsonLd";
 import { getBrCatalog, getBrCategoryBySlug } from "@/lib/cms/br-queries";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap } from "@/lib/cms/slugs";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import FormattedText from "../../components/FormattedText";
 
@@ -22,9 +25,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const category = await getBrCategoryBySlug((await params).category);
   if (!category) return {};
+  const categoryName = plainTextFromRich(category.name);
   return pageMetadata({
-    title: `${plainTextFromRich(category.name)} | By Materials | The Unboxing`,
-    description: plainTextFromRich(category.description),
+    title: `${categoryName} Corporate Gifts in Dubai & UAE | By Materials | The Unboxing`,
+    description: `${plainTextFromRich(category.description)} Bespoke branding & UAE delivery by The Unboxing.`,
     path: `/br-materials/${category.slug}`,
     image: category.image,
   });
@@ -37,6 +41,9 @@ export default async function BrMaterialCategoryPage({ params }: { params: Promi
   if (!category) notFound();
 
   const categoryProducts = catalog.products.filter((product) => product.categorySlug === category.slug);
+  const categoryName = plainTextFromRich(category.name);
+  const categoryDescription = plainTextFromRich(category.description);
+  const slugMap = buildProductSlugMap(categoryProducts);
   const containHeaderImage = category.headerImageFit === "contain";
   const headerClassName =
     "grid overflow-hidden border-b border-black/20 bg-[#0a0a0a] text-white md:h-[52vh] md:max-h-[680px] md:grid-cols-[1fr_1.05fr]";
@@ -48,6 +55,25 @@ export default async function BrMaterialCategoryPage({ params }: { params: Promi
 
   return (
     <>
+      <JsonLd
+        data={[
+          collectionPageJsonLd({
+            name: `${categoryName} Corporate Gifts UAE`,
+            description: categoryDescription,
+            path: `/br-materials/${category.slug}`,
+            items: categoryProducts.map((product) => ({
+              name: plainTextFromRich(product.name),
+              path: `/br-materials/${product.categorySlug}/${slugMap.get(product._id) ?? product._id}`,
+              image: product.image,
+            })),
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "By Materials", path: "/br-materials" },
+            { name: categoryName, path: `/br-materials/${category.slug}` },
+          ]),
+        ]}
+      />
       <CollectionImagePreload urls={preloadUrls} waitFor={1} />
       <Header />
       <main className="bg-white">

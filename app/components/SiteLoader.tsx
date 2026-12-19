@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { gsap as GsapNS } from "gsap";
 import {
-  isBrandLoaderPath,
   isCollectionPath,
   prepareSiteLoader,
   resetCollectionImagesReady,
@@ -106,96 +105,108 @@ function playBrandLoader(
   return timeline;
 }
 
+function isAutomatedCrawler() {
+  if (typeof navigator === "undefined") return false;
+  return /bot|crawler|spider|lighthouse|pagespeed|headless|prerender|slurp|bingpreview/i.test(
+    navigator.userAgent || "",
+  );
+}
+
+function shouldRunIntroLoader(pathname: string) {
+  if (pathname !== "/" && pathname !== "") return false;
+  if (typeof window === "undefined") return false;
+  if (isAutomatedCrawler()) return false;
+  try {
+    if (sessionStorage.getItem("tu-intro-seen") === "1") return false;
+  } catch {
+    // Ignore storage restriction.
+  }
+  return true;
+}
+
 export default function SiteLoader() {
   const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
   const theRef = useRef<HTMLSpanElement>(null);
   const unboxingRef = useRef<HTMLSpanElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
-  const [visible, setVisible] = useState(() => isBrandLoaderPath(pathname || "/"));
+  const [visible, setVisible] = useState(false);
   const runIdRef = useRef(0);
 
   useLayoutEffect(() => {
-    if (!isBrandLoaderPath(pathname)) {
+    const runId = ++runIdRef.current;
+    let cancelled = false;
+    let timeline: GsapTimeline | null = null;
+    let failSafe = 0;
+
+    if (!shouldRunIntroLoader(pathname || "/")) {
       finishLoader();
-      setVisible(false);
-      return;
+      const hideRaf = window.requestAnimationFrame(() => {
+        if (!cancelled) setVisible(false);
+      });
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(hideRaf);
+      };
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      finishLoader();
+      const hideRaf = window.requestAnimationFrame(() => {
+        if (!cancelled) setVisible(false);
+      });
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(hideRaf);
+      };
+    }
+
+    try {
+      sessionStorage.setItem("tu-intro-seen", "1");
+    } catch {
+      // Ignore storage restriction.
     }
 
     prepareSiteLoader();
     if (isCollectionPath(pathname)) resetCollectionImagesReady();
     if (pathname === "/" || pathname === "") resetHeroVideoReady();
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      finishLoader();
-      setVisible(false);
-      return;
-    }
-
-    setVisible(true);
-    const runId = ++runIdRef.current;
-    let cancelled = false;
-    let timeline: GsapTimeline | null = null;
-    let failSafe = 0;
-
-    // Defer one frame so the overlay is in the DOM with refs after setVisible(true).
+    let innerRaf = 0;
     const raf = window.requestAnimationFrame(() => {
       if (cancelled || runId !== runIdRef.current) return;
+      setVisible(true);
 
-      const overlay = overlayRef.current;
-      const theWord = theRef.current;
-      const unboxingWord = unboxingRef.current;
-      const line = lineRef.current;
-
-      if (!overlay || !theWord || !unboxingWord || !line) {
-        // Refs not ready yet — try once more next frame.
-        window.requestAnimationFrame(() => {
-          if (cancelled || runId !== runIdRef.current) return;
-          const o = overlayRef.current;
-          const t = theRef.current;
-          const u = unboxingRef.current;
-          const l = lineRef.current;
-          if (!o || !t || !u || !l) {
-            finishLoader();
-            setVisible(false);
-            return;
-          }
-          void import("gsap").then(({ default: gsap }) => {
-            if (cancelled || runId !== runIdRef.current) return;
-            timeline = playBrandLoader(
-              gsap,
-              { overlay: o, theWord: t, unboxingWord: u, line: l },
-              () =>
-                isCollectionPath(pathname)
-                  ? waitForCollectionImagesReady(4500)
-                  : waitForHeroVideoReady(5000),
-              () => {
-                finishLoader();
-                setVisible(false);
-              },
-              () => cancelled || runId !== runIdRef.current,
-            );
-          });
-        });
-        return;
-      }
-
-      void import("gsap").then(({ default: gsap }) => {
+      innerRaf = window.requestAnimationFrame(() => {
         if (cancelled || runId !== runIdRef.current) return;
-        timeline = playBrandLoader(
-          gsap,
-          { overlay, theWord, unboxingWord, line },
-          () =>
-            isCollectionPath(pathname)
-              ? waitForCollectionImagesReady(4500)
-              : waitForHeroVideoReady(5000),
-          () => {
-            finishLoader();
-            setVisible(false);
-          },
-          () => cancelled || runId !== runIdRef.current,
-        );
+
+        const overlay = overlayRef.current;
+        const theWord = theRef.current;
+        const unboxingWord = unboxingRef.current;
+        const line = lineRef.current;
+
+        if (!overlay || !theWord || !unboxingWord || !line) {
+          finishLoader();
+          setVisible(false);
+          return;
+        }
+
+        void import("gsap").then(({ default: gsap }) => {
+          if (cancelled || runId !== runIdRef.current) return;
+          timeline = playBrandLoader(
+            gsap,
+            { overlay, theWord, unboxingWord, line },
+            () =>
+              isCollectionPath(pathname)
+                ? waitForCollectionImagesReady(600)
+                : waitForHeroVideoReady(800),
+            () => {
+              finishLoader();
+              setVisible(false);
+            },
+            () => cancelled || runId !== runIdRef.current,
+          );
+        });
       });
     });
 
@@ -203,11 +214,12 @@ export default function SiteLoader() {
       if (cancelled || runId !== runIdRef.current) return;
       finishLoader();
       setVisible(false);
-    }, 10000);
+    }, 4000);
 
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(raf);
+      window.cancelAnimationFrame(innerRaf);
       window.clearTimeout(failSafe);
       timeline?.kill();
     };

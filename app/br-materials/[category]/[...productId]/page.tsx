@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Footer from "../../../components/Footer";
 import Header from "../../../components/Header";
 import FormattedText from "../../../components/FormattedText";
 import CmsImage from "../../../components/CmsImage";
-import { getBrCatalog, getBrProductById } from "@/lib/cms/br-queries";
+import JsonLd from "../../../components/JsonLd";
+import { getBrCatalog } from "@/lib/cms/br-queries";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap, resolveProductByRouteSegment } from "@/lib/cms/slugs";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 60;
 
@@ -32,9 +35,10 @@ function resolveProductId(segments: string[]): string {
 
 export async function generateStaticParams() {
   const catalog = await getBrCatalog();
+  const slugMap = buildProductSlugMap(catalog.products);
   return catalog.products.map((product) => ({
     category: product.categorySlug,
-    productId: product._id.split("/"),
+    productId: [slugMap.get(product._id) ?? product._id],
   }));
 }
 
@@ -43,13 +47,22 @@ export async function generateMetadata({
 }: {
   params: Promise<ProductPageParams>;
 }): Promise<Metadata> {
-  const { productId } = await params;
-  const product = await getBrProductById(resolveProductId(productId));
-  if (!product) return { title: "By Materials | The Unboxing" };
+  const { category: categorySlug, productId } = await params;
+  const catalog = await getBrCatalog();
+  const resolved = resolveProductByRouteSegment(
+    catalog.products,
+    categorySlug,
+    resolveProductId(productId),
+  );
+  if (!resolved) return { title: "By Materials | The Unboxing" };
+  const { product, canonicalSlug } = resolved;
+  const category = catalog.categories.find((item) => item.slug === product.categorySlug);
+  const name = plainTextFromRich(product.name);
+  const categoryName = plainTextFromRich(category?.name ?? "By Materials");
   return pageMetadata({
-    title: `${plainTextFromRich(product.name)} | By Materials | The Unboxing`,
-    description: plainTextFromRich(product.description),
-    path: `/br-materials/${product.categorySlug}/${product._id}`,
+    title: `${name} — ${categoryName} Corporate Gifts UAE | The Unboxing`,
+    description: `${plainTextFromRich(product.description)} Custom branding & UAE delivery by The Unboxing.`,
+    path: `/br-materials/${product.categorySlug}/${canonicalSlug}`,
     image: product.image,
   });
 }
@@ -62,12 +75,21 @@ export default async function BrMaterialProductPage({
   const { category: categorySlug, productId } = await params;
   const id = resolveProductId(productId);
 
-  const [product, catalog] = await Promise.all([getBrProductById(id), getBrCatalog()]);
-  if (!product || product.categorySlug !== categorySlug) notFound();
+  const catalog = await getBrCatalog();
+  const resolved = resolveProductByRouteSegment(catalog.products, categorySlug, id);
+  if (!resolved) notFound();
 
+  const { product, canonicalSlug, isLegacyId } = resolved;
+  if (isLegacyId) {
+    permanentRedirect(`/br-materials/${product.categorySlug}/${canonicalSlug}`);
+  }
+
+  const slugMap = buildProductSlugMap(catalog.products);
   const category = catalog.categories.find((item) => item.slug === product.categorySlug);
   const name = plainTextFromRich(product.name);
+  const description = plainTextFromRich(product.description);
   const categoryName = plainTextFromRich(category?.name ?? "By Materials");
+  const canonicalPath = `/br-materials/${product.categorySlug}/${canonicalSlug}`;
 
   const related = [
     ...catalog.products.filter(
@@ -80,6 +102,24 @@ export default async function BrMaterialProductPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          productJsonLd({
+            name,
+            description,
+            image: product.image,
+            path: canonicalPath,
+            categoryName,
+            sku: canonicalSlug,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "By Materials", path: "/br-materials" },
+            { name: categoryName, path: `/br-materials/${product.categorySlug}` },
+            { name, path: canonicalPath },
+          ]),
+        ]}
+      />
       <Header />
       <main className="bg-white">
         <section
@@ -171,7 +211,8 @@ export default async function BrMaterialProductPage({
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-4">
                 {related.map((item) => {
                   const itemName = plainTextFromRich(item.name);
-                  const href = `/br-materials/${item.categorySlug}/${item._id}`;
+                  const itemSlug = slugMap.get(item._id) ?? item._id;
+                  const href = `/br-materials/${item.categorySlug}/${itemSlug}`;
                   return (
                     <Link
                       key={item._id}

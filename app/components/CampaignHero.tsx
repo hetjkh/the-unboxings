@@ -196,8 +196,8 @@ export default function CampaignHero({
           src={image}
           alt={imageAlt}
           fill
-          // Don't steal LCP / paint ahead of the loader — video is the real hero.
-          priority={false}
+          priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover object-center"
           sizes="100vw"
         />

@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import MenuDrawer from "./MenuDrawer";
 
-const MenuDrawer = dynamic(() => import("./MenuDrawer"), { ssr: false });
 const SearchOverlay = dynamic(() => import("./SearchOverlay"), { ssr: false });
 
 function SearchIcon() {

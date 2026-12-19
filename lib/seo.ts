@@ -24,8 +24,10 @@ export function absoluteUrl(path = "/"): string {
 }
 
 const DEFAULT_OG_IMAGE = {
-  url: "/ioc.png",
-  alt: "The Unboxing",
+  url: "/og-default.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The Unboxing — Luxury Corporate Gifting & Bespoke Branded Experiences UAE",
 };
 
 type PageMetadataInput = {
@@ -34,10 +36,22 @@ type PageMetadataInput = {
   path: string;
   image?: string | { url: string; alt?: string; width?: number; height?: number };
   robots?: Metadata["robots"];
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 };
 
 /** Per-page title, description, canonical, Open Graph and Twitter tags. */
-export function pageMetadata({ title, description, path, image, robots }: PageMetadataInput): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  robots,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+}: PageMetadataInput): Metadata {
   const canonical = !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
   const ogImage =
     typeof image === "string"
@@ -51,10 +65,19 @@ export function pageMetadata({ title, description, path, image, robots }: PageMe
     description,
     alternates: { canonical },
     openGraph: {
+      type,
+      locale: "en_AE",
+      siteName: "The Unboxing",
       title,
       description,
       url: canonical,
       images: [ogImage],
+      ...(type === "article"
+        ? {
+            ...(publishedTime ? { publishedTime } : {}),
+            ...(modifiedTime ? { modifiedTime } : {}),
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",

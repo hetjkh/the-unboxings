@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Category } from "@/lib/cms/types";
 import type { GridProduct } from "@/lib/cms/nav";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap } from "@/lib/cms/slugs";
 import FormattedText from "./FormattedText";
 
 export default function ProductGrid({
@@ -21,13 +22,15 @@ export default function ProductGrid({
   const categoryName = (slug: string) =>
     plainTextFromRich(categories.find((category) => category.slug === slug)?.name ?? "Products");
   const base = hrefPrefix.replace(/\/$/, "");
+  const slugMap = buildProductSlugMap(items);
 
   return (
     <div className="grid grid-cols-2 items-stretch gap-0 lg:grid-cols-4">
       {items.map((product, index) => {
         const name = plainTextFromRich(product.name);
         const category = categoryName(product.categorySlug);
-        const href = `${base}/${product.categorySlug}/${product._id}`;
+        const productSlug = slugMap.get(product._id) ?? product._id;
+        const href = `${base}/${product.categorySlug}/${productSlug}`;
         const isLcp = priorityFirst && index === 0;
 
         return (

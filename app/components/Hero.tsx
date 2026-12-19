@@ -4,7 +4,7 @@ import { HOME_HERO_DESKTOP_VIDEO, HOME_HERO_MOBILE_VIDEO, HOME_HERO_POSTER } fro
 export default function Hero() {
   return (
     <CampaignHero
-      ariaLabel="Custom Corporate Gifts & Branded Merchandise"
+      ariaLabel="Luxury Corporate Gifts & Branded Merchandise in Dubai & UAE"
       title={
         <>
           NOT JUST GIVEN.
@@ -12,8 +12,8 @@ export default function Hero() {
           REMEMBERED.
         </>
       }
-      titleAlt="Not just given. Remembered."
-      subline="Corporate gifting, designed differently."
+      titleAlt="The Unboxing — Luxury corporate gifts and bespoke branded experiences in Dubai and the UAE"
+      subline="Luxury corporate gifting in Dubai & the UAE, designed differently."
       heading
       image={HOME_HERO_POSTER}
       video={HOME_HERO_DESKTOP_VIDEO}

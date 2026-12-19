@@ -9,8 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "By Materials | The Unboxing",
-  description: "Browse the By Materials collection and contact our team for a tailored proposal.",
+  title: "Custom Corporate Gifts by Material in Dubai & UAE | The Unboxing",
+  description:
+    "Browse custom corporate gifts crafted in acrylic, wood, leather, marble, brass, crystal, and recycled materials across Dubai & the UAE.",
   path: "/br-materials",
 });
 

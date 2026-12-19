@@ -7,25 +7,25 @@ const categories = [
     title: "Employee",
     tagline: "Welcome. Recognize. Celebrate.",
     video: HOME_EXPERIENCE_VIDEOS[0],
-    href: "/contact-us#start-project",
+    href: "/solutions",
   },
   {
     title: "Client",
     tagline: "Thank. Connect. Be remembered.",
     video: HOME_EXPERIENCE_VIDEOS[1],
-    href: "/contact-us#start-project",
+    href: "/products/executive-gifts",
   },
   {
     title: "Brand",
     tagline: "Make your brand tangible.",
     video: HOME_EXPERIENCE_VIDEOS[2],
-    href: "/contact-us#start-project",
+    href: "/behind-the-design",
   },
   {
     title: "Event",
     tagline: "Make the moment last.",
     video: HOME_EXPERIENCE_VIDEOS[3],
-    href: "/contact-us#start-project",
+    href: "/occasions",
   },
 ];
 

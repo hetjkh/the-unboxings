@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCatalog } from "@/lib/cms/queries";
 import { getBrandStories, getResources } from "@/lib/cms/content";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap } from "@/lib/cms/slugs";
 
 export const revalidate = 60;
 
@@ -29,6 +30,7 @@ export async function GET(request: Request) {
     getBrandStories(),
     getResources(),
   ]);
+  const productSlugMap = buildProductSlugMap(catalog.products);
 
   // Browse products inside a collection without leaving search.
   if (categorySlug) {
@@ -42,7 +44,7 @@ export async function GET(request: Request) {
           type: "product" as const,
           title,
           description,
-          href: `/products/${product.categorySlug}/${product._id}`,
+          href: `/products/${product.categorySlug}/${productSlugMap.get(product._id) ?? product._id}`,
           image: product.image,
           categorySlug: product.categorySlug,
         };
@@ -96,7 +98,7 @@ export async function GET(request: Request) {
       type: "product",
       title,
       description,
-      href: `/products/${product.categorySlug}/${product._id}`,
+      href: `/products/${product.categorySlug}/${productSlugMap.get(product._id) ?? product._id}`,
       image: product.image,
       categorySlug: product.categorySlug,
     });

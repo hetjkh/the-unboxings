@@ -3,18 +3,29 @@ import Footer from "../components/Footer";
 import FaqAccordion from "../components/FaqAccordion";
 import DeferredHomeMotion from "../components/DeferredHomeMotion";
 import { faqs } from "../data/faqs";
+import JsonLd from "../components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "FAQ | The Unboxing — Corporate Gifts UAE",
+  title: "Corporate Gifting FAQ Dubai & UAE | The Unboxing",
   description:
-    "Answers about MOQs, lead times, branding methods, sampling, packaging, and delivery for The Unboxing.",
+    "Answers about MOQs, lead times, custom branding, sampling, luxury packaging, and corporate gift delivery across Dubai, Abu Dhabi & the UAE.",
   path: "/faq",
 });
 
 export default function FAQPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          faqPageJsonLd(faqs),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "FAQ", path: "/faq" },
+          ]),
+        ]}
+      />
       <Header />
       <main>
         <DeferredHomeMotion>

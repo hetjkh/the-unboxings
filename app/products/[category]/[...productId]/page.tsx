@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Footer from "../../../components/Footer";
 import Header from "../../../components/Header";
 import FormattedText from "../../../components/FormattedText";
 import CmsImage from "../../../components/CmsImage";
-import { getCatalog, getProductById } from "@/lib/cms/queries";
+import JsonLd from "../../../components/JsonLd";
+import { getCatalog } from "@/lib/cms/queries";
 import { plainTextFromRich } from "@/lib/cms/rich-text";
+import { buildProductSlugMap, resolveProductByRouteSegment } from "@/lib/cms/slugs";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 60;
 
@@ -34,9 +37,10 @@ function resolveProductId(segments: string[]): string {
 
 export async function generateStaticParams() {
   const catalog = await getCatalog();
+  const slugMap = buildProductSlugMap(catalog.products);
   return catalog.products.map((product) => ({
     category: product.categorySlug,
-    productId: product._id.split("/"),
+    productId: [slugMap.get(product._id) ?? product._id],
   }));
 }
 
@@ -45,13 +49,22 @@ export async function generateMetadata({
 }: {
   params: Promise<ProductPageParams>;
 }): Promise<Metadata> {
-  const { productId } = await params;
-  const product = await getProductById(resolveProductId(productId));
-  if (!product) return { title: "Product | The Unboxing" };
+  const { category: categorySlug, productId } = await params;
+  const catalog = await getCatalog();
+  const resolved = resolveProductByRouteSegment(
+    catalog.products,
+    categorySlug,
+    resolveProductId(productId),
+  );
+  if (!resolved) return { title: "Product | The Unboxing" };
+  const { product, canonicalSlug } = resolved;
+  const category = catalog.categories.find((item) => item.slug === product.categorySlug);
+  const name = plainTextFromRich(product.name);
+  const categoryName = plainTextFromRich(category?.name ?? "Corporate Gifts");
   return pageMetadata({
-    title: `${plainTextFromRich(product.name)} | The Unboxing`,
-    description: plainTextFromRich(product.description),
-    path: `/products/${product.categorySlug}/${product._id}`,
+    title: `${name} — ${categoryName} UAE | The Unboxing`,
+    description: `${plainTextFromRich(product.description)} Custom branding, bespoke packaging & UAE delivery by The Unboxing.`,
+    path: `/products/${product.categorySlug}/${canonicalSlug}`,
     image: product.image,
   });
 }
@@ -64,12 +77,21 @@ export default async function ProductDetailPage({
   const { category: categorySlug, productId } = await params;
   const id = resolveProductId(productId);
 
-  const [product, catalog] = await Promise.all([getProductById(id), getCatalog()]);
-  if (!product || product.categorySlug !== categorySlug) notFound();
+  const catalog = await getCatalog();
+  const resolved = resolveProductByRouteSegment(catalog.products, categorySlug, id);
+  if (!resolved) notFound();
 
+  const { product, canonicalSlug, isLegacyId } = resolved;
+  if (isLegacyId) {
+    permanentRedirect(`/products/${product.categorySlug}/${canonicalSlug}`);
+  }
+
+  const slugMap = buildProductSlugMap(catalog.products);
   const category = catalog.categories.find((item) => item.slug === product.categorySlug);
   const name = plainTextFromRich(product.name);
+  const description = plainTextFromRich(product.description);
   const categoryName = plainTextFromRich(category?.name ?? "Products");
+  const canonicalPath = `/products/${product.categorySlug}/${canonicalSlug}`;
   const categoryProducts = catalog.products.filter((item) => item.categorySlug === product.categorySlug);
   const productIndex = categoryProducts.findIndex((item) => item._id === product._id);
   const formVariant =
@@ -88,6 +110,24 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          productJsonLd({
+            name,
+            description,
+            image: product.image,
+            path: canonicalPath,
+            categoryName,
+            sku: canonicalSlug,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: categoryName, path: `/products/${product.categorySlug}` },
+            { name, path: canonicalPath },
+          ]),
+        ]}
+      />
       <Header />
       <main className="bg-white">
         <section
@@ -127,6 +167,41 @@ export default async function ProductDetailPage({
                   <FormattedText html={product.description} as="div" />
                 </div>
                 <p className="m-0 mt-4 text-sm italic text-black/45">Pricing on request</p>
+
+                <dl className="m-0 mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-black/15 pt-5 text-xs">
+                  <div>
+                    <dt className="text-[10px] font-medium tracking-[0.14em] text-black/40 uppercase">
+                      Customization
+                    </dt>
+                    <dd className="m-0 mt-1 leading-5 text-black/75">
+                      Laser engraving, debossing, foil &amp; bespoke packaging
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium tracking-[0.14em] text-black/40 uppercase">
+                      Order Volume
+                    </dt>
+                    <dd className="m-0 mt-1 leading-5 text-black/75">
+                      Executive batches &amp; bulk corporate orders
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium tracking-[0.14em] text-black/40 uppercase">
+                      Delivery
+                    </dt>
+                    <dd className="m-0 mt-1 leading-5 text-black/75">
+                      Dubai, Abu Dhabi, UAE &amp; worldwide shipping
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-medium tracking-[0.14em] text-black/40 uppercase">
+                      Sampling
+                    </dt>
+                    <dd className="m-0 mt-1 leading-5 text-black/75">
+                      Visual mockups &amp; pre-production samples available
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </div>
 
@@ -183,7 +258,8 @@ export default async function ProductDetailPage({
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-4">
                 {related.map((item) => {
                   const itemName = plainTextFromRich(item.name);
-                  const href = `/products/${item.categorySlug}/${item._id}`;
+                  const itemSlug = slugMap.get(item._id) ?? item._id;
+                  const href = `/products/${item.categorySlug}/${itemSlug}`;
                   return (
                     <Link
                       key={item._id}
